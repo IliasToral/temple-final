@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Trader's Temple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+  <div class="splash-torii">⛩️</div>
+  <div class="splash-title">THE TRADER'S TEMPLE</div>
+  <div class="splash-sub">Discipline · Patience · Habitude</div>
+  <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+  <div class="splash-quote" id="splashQuote"></div>
+</div>
+
+<!-- NOTES RAPIDES -->
+<button id="quickNoteBtn" onclick="toggleQuickNote()" title="Notes rapides">📝</button>
+<div id="quickNotePanel">
+  <div class="qn-header">
+    <span class="qn-title">📝 NOTES RAPIDES</span>
+    <button class="qn-close" onclick="toggleQuickNote()">✕</button>
+  </div>
+  <div class="qn-tabs">
+    <button class="qn-tab active" onclick="switchQNTab('general',this)">Général</button>
+    <button class="qn-tab" onclick="switchQNTab('setups',this)">Setups</button>
+    <button class="qn-tab" onclick="switchQNTab('idees',this)">Idées</button>
+  </div>
+  <div class="qn-body">
+    <textarea class="qn-textarea" id="qnText" placeholder="Écris ici... sauvegarde auto."></textarea>
+  </div>
+  <div class="qn-footer">
+    <span class="qn-save-status" id="qnStatus">Sauvegarde auto</span>
+    <button class="qn-clear" onclick="clearQN()">Effacer</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     TOP NAV
+     ============================================================ -->
+<nav id="topnav">
+  <div class="nav-brand" onclick="gotoPage('home')">
+    <span class="nav-brand-icon">⛩️</span>
+    <div>
+      <div class="nav-brand-text">THE TRADER'S TEMPLE</div>
+      <div class="nav-brand-sub">BTC · GOLD · SMC</div>
+    </div>
+  </div>
+
+  <div class="nav-links" id="navLinks">
+    <button class="nav-link active" onclick="gotoPage('home')">🏠 Accueil</button>
+    <button class="nav-link" onclick="gotoPage('plan')">📜 Plan</button>
+    <button class="nav-link" onclick="gotoPage('journal')">📋 Journal</button>
+    <button class="nav-link" onclick="gotoPage('sanctuaire')">🧘 Sanctuaire</button>
+
+    <!-- Dropdown : Analyse -->
+    <div class="nav-dropdown">
+      <button class="nav-link nav-drop-trigger" onclick="toggleDrop('dropAnalyse')">🧠 Analyse ▾</button>
+      <div class="nav-drop-menu" id="dropAnalyse">
+        <button class="nav-drop-item" onclick="closeDrop();gotoPage('matinale')">📜 Parchemin</button>
+        <button class="nav-drop-item" onclick="closeDrop();gotoPage('analyse')">🧠 Analyse</button>
+        <button class="nav-drop-item" onclick="closeDrop();gotoPage('search')">🔍 Recherche</button>
+        <button class="nav-drop-item" onclick="closeDrop();gotoPage('review')">🪞 Review</button>
+        <button class="nav-drop-item" onclick="closeDrop();gotoPage('goals')">🎯 Objectifs</button>
+      </div>
+    </div>
+
+    <!-- Dropdown : Plus -->
+    <div class="nav-dropdown">
+      <button class="nav-link nav-drop-trigger" onclick="toggleDrop('dropPlus')">⋯ Plus ▾</button>
+      <div class="nav-drop-menu" id="dropPlus">
+        <button class="nav-drop-item" onclick="closeDrop();gotoPage('calendrier')">📅 Calendrier</button>
+        <button class="nav-drop-item" onclick="closeDrop();gotoPage('outils')">🧮 Outils</button>
+        <button class="nav-drop-item" onclick="closeDrop();gotoPage('accounts')">⚙️ Mes Comptes</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:8px;">
+    <div id="accountSelectorWrap"></div>
+    <div id="userMenuWrap"></div>
+    <button id="themeToggle" onclick="toggleTheme()" title="Mode jour / nuit">🌙</button>
+    <div class="nav-session-pill closed" id="navPill">
+      <span class="pill-dot"></span>
+      <span id="navPillTxt">HORS SESSION</span>
+    </div>
+    <button class="nav-burger" id="navBurger" onclick="toggleBurger()">☰</button>
+  </div>
+</nav>
+
+<!-- ============================================================
+     PAGE : ACCUEIL
+     ============================================================ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div><div class="hero-grid"></div>
+    <div class="hero-kanji">規律 · 忍耐 · 習慣 · 規律 · 忍耐 · 習慣 · 規律 · 忍耐</div>
+    <div class="hero-torii">⛩️</div>
+    <div class="hero-eyebrow">Plan Officiel · Smart Money Concepts</div>
+    <h1 class="hero-title">THE TRADER'S<br>TEMPLE</h1>
+    <div class="hero-sub">Swing Intraday · Scalp Directionnel</div>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">La discipline crée la liberté.<br>Chaque décision est un reflet de ton caractère.</p>
+    <div class="hero-nav">
+      <button class="hero-nav-btn primary" onclick="gotoPage('journal')">📋 Journal</button>
+      <button class="hero-nav-btn" onclick="gotoPage('plan')">📜 Plan</button>
+      <button class="hero-nav-btn" onclick="gotoPage('sanctuaire')">🧘 Sanctuaire</button>
+      <button class="hero-nav-btn" onclick="gotoPage('analyse')">🧠 Analyse</button>
+      <button class="hero-nav-btn" onclick="gotoPage('outils')">🧮 Outils</button>
+    </div>
+    <div class="scroll-hint">▼ &nbsp; SCROLL</div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- LIVE KPIs du journal -->
+    <div class="sec-hdr reveal"><span class="sec-num">—</span><h2 class="sec-title">Performance en Direct</h2><div class="sec-line"></div></div>
+    <div class="home-kpis reveal" id="homeKpis">
+      <div class="hkpi"><div class="hkpi-val" id="hkWR">—</div><div class="hkpi-lbl">Winrate</div></div>
+      <div class="hkpi"><div class="hkpi-val" id="hkTrades">0</div><div class="hkpi-lbl">Trades</div></div>
+      <div class="hkpi"><div class="hkpi-val" id="hkPL">—</div><div class="hkpi-lbl">Net P/L</div></div>
+      <div class="hkpi"><div class="hkpi-val" id="hkStreak">—</div><div class="hkpi-lbl">Série</div></div>
+      <div class="hkpi"><div class="hkpi-val" id="hkCapital">—</div><div class="hkpi-lbl">Capital</div></div>
+      <div class="hkpi"><div class="hkpi-val" id="hkZone" style="font-size:16px">—</div><div class="hkpi-lbl">Zone DD</div></div>
+    </div>
+
+    <div style="height:32px"></div>
+
+    <!-- SESSION + FEAR & GREED -->
+    <div class="sec-hdr reveal"><span class="sec-num">—</span><h2 class="sec-title">Statut du Marché</h2><div class="sec-line"></div></div>
+    <div class="home-status reveal">
+
+      <!-- SESSION BOX -->
+      <div class="status-box">
+        <div class="status-box-title">⏰ Sessions</div>
+        <div style="font-family:'Cinzel',serif;font-size:clamp(26px,5vw,42px);color:var(--gold);letter-spacing:3px;text-shadow:0 0 20px rgba(201,168,76,.25);margin-bottom:6px" id="homeClockTime">--:--:--</div>
+        <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--text-dim);margin-bottom:18px" id="homeClockDate">—</div>
+        <div style="font-family:'Cinzel',serif;font-size:17px;letter-spacing:2px;margin-bottom:18px" id="homeClockStatus">—</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;" id="homeSessionMini"></div>
+        <div style="margin-top:16px;padding:12px 16px;border:1px solid var(--border);background:var(--panel2);">
+          <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--gold-dim);margin-bottom:5px">PROCHAINE SESSION</div>
+          <div style="font-family:'Cinzel',serif;font-size:17px;color:var(--white)" id="homeNextSession">—</div>
+          <div style="font-family:'Space Mono',monospace;font-size:12px;color:var(--gold)" id="homeNextCountdown">—</div>
+        </div>
+      </div>
+
+      <!-- FEAR & GREED -->
+      <div class="status-box">
+        <div class="status-box-title">🌡️ Fear & Greed — BTC</div>
+        <div style="display:flex;align-items:center;gap:24px;margin-bottom:18px">
+          <div style="position:relative;width:120px;height:120px;flex-shrink:0">
+            <canvas id="homeFgGauge" width="120" height="120"></canvas>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-top:12px">
+              <div style="font-family:'Cinzel',serif;font-size:30px;font-weight:900;line-height:1" id="homeFgVal">—</div>
+              <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1px;margin-top:4px" id="homeFgLbl">—</div>
+            </div>
+          </div>
+          <div>
+            <div id="homeFgSignal" style="font-size:16px;color:var(--text);line-height:1.8">Chargement...</div>
+            <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--text-dim);margin-top:8px" id="homeFgDate">—</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;gap:6px;align-items:center;font-family:'Space Mono',monospace;font-size:11px">
+            <span style="color:#c0392b;min-width:36px">0–24</span><div style="flex:1;height:1px;background:linear-gradient(90deg,#c0392b,transparent)"></div><span style="color:var(--text-dim)">Peur Extrême</span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;font-family:'Space Mono',monospace;font-size:11px">
+            <span style="color:#e67e22;min-width:36px">25–44</span><div style="flex:1;height:1px;background:linear-gradient(90deg,#e67e22,transparent)"></div><span style="color:var(--text-dim)">Peur</span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;font-family:'Space Mono',monospace;font-size:11px">
+            <span style="color:#f1c40f;min-width:36px">45–55</span><div style="flex:1;height:1px;background:linear-gradient(90deg,#f1c40f,transparent)"></div><span style="color:var(--text-dim)">Neutre</span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;font-family:'Space Mono',monospace;font-size:11px">
+            <span style="color:#27ae60;min-width:36px">56–74</span><div style="flex:1;height:1px;background:linear-gradient(90deg,#27ae60,transparent)"></div><span style="color:var(--text-dim)">Avidité</span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;font-family:'Space Mono',monospace;font-size:11px">
+            <span style="color:#c9a84c;min-width:36px">75+</span><div style="flex:1;height:1px;background:linear-gradient(90deg,#c9a84c,transparent)"></div><span style="color:var(--text-dim)">Avidité Extrême</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:32px"></div>
+
+    <!-- RÈGLES CONDENSÉES -->
+    <div class="sec-hdr reveal"><span class="sec-num">—</span><h2 class="sec-title">Les Règles du Temple</h2><div class="sec-line"></div></div>
+    <div class="reveal">
+      <div class="rule-strip"><div class="rule-num">01</div><div class="rule-label">Sessions autorisées</div><div class="rule-val plan-editable" data-key="rule_sessions" contenteditable="false">09h→12h · 14h→18h</div></div>
+      <div class="rule-strip"><div class="rule-num">02</div><div class="rule-label">Actifs tradés</div><div class="rule-val plan-editable" data-key="rule_actifs" contenteditable="false">BTC/USD · XAU/USD</div></div>
+      <div class="rule-strip"><div class="rule-num">03</div><div class="rule-label">Risque par trade</div><div class="rule-val plan-editable" data-key="rule_risque" contenteditable="false">1R MAX</div></div>
+      <div class="rule-strip"><div class="rule-num">04</div><div class="rule-label">Max trades / jour</div><div class="rule-val plan-editable" data-key="rule_maxtrades" contenteditable="false">2 plans</div></div>
+      <div class="rule-strip"><div class="rule-num">05</div><div class="rule-label">Setup minimum requis</div><div class="rule-val plan-editable" data-key="rule_setup" contenteditable="false">A+ ou A++</div></div>
+      <div class="rule-strip"><div class="rule-num">06</div><div class="rule-label">Structure requise</div><div class="rule-val plan-editable" data-key="rule_structure" contenteditable="false">Sweep + BOS + Zone H4/M15</div></div>
+      <div class="rule-strip"><div class="rule-num">07</div><div class="rule-label">Stop si 2 SL / jour</div><div class="rule-val" style="color:var(--red)">STOP journée</div></div>
+      <div style="margin-top:14px;text-align:right">
+        <button class="btn" onclick="gotoPage('plan')">Voir le plan complet →</button>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="ft-torii">⛩️</div>
+    <div class="ft-title">THE TRADER'S TEMPLE · V2</div>
+    <p class="ft-q">« La discipline crée la liberté. »</p>
+  </footer>
+</div>
+
+<!-- ============================================================
+     PAGE : MATINALE
+     ============================================================ -->
+<div class="page" id="page-matinale">
+<div class="wrap">
+  <div class="sec-hdr"><span class="sec-num">—</span><h2 class="sec-title">📜 Le Parchemin du Matin</h2><div class="sec-line"></div></div>
+  <p style="color:var(--text-dim);font-style:italic;margin-bottom:28px;font-size:16px">Ton rituel d'analyse quotidien. Suis les étapes, construis ta carte du marché, définis ton biais.</p>
+
+  <!-- Date + actif -->
+  <div class="mat-date-bar">
+    <div>
+      <div class="mat-date-label">Parchemin du</div>
+      <div class="mat-date-val" id="matDateDisplay">—</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <input type="date" id="matDate" class="finput" style="width:160px;font-size:13px" onchange="updateMatDate()">
+      <button class="btn" onclick="resetMatinale()" style="font-size:11px;padding:8px 14px">🔄 Nouvelle</button>
+      <button class="btn green" onclick="saveMatinale()" style="font-size:11px;padding:8px 14px">💾 Sauvegarder</button>
+    </div>
+  </div>
+
+  <!-- Actif selector -->
+  <div class="mat-asset-tabs" id="matAssetTabs">
+    <button class="mat-asset-tab active" onclick="switchMatAsset('BTC',this)">₿ BTC/USD</button>
+    <button class="mat-asset-tab" onclick="switchMatAsset('XAU',this)">🪙 XAU/USD</button>
+  </div>
+
+  <!-- Steps -->
+  <div class="mat-steps" id="matSteps">
+
+    <!-- STEP 1 : DAILY -->
+    <div class="mat-step" id="mstep-1">
+      <div class="mat-step-header" onclick="toggleMatStep(1)">
+        <div class="mat-step-num">01</div>
+        <div>
+          <div class="mat-step-title">Bougie Daily</div>
+          <div class="mat-step-subtitle">CLÔTURE D'HIER · MOMENTUM</div>
+        </div>
+        <div class="mat-step-check" id="mcheck-1">—</div>
+      </div>
+      <div class="mat-step-body">
+        <div class="mat-step-hint">
+          <div class="mat-hint-q">❓ La bougie est haussière ou baissière ?&nbsp;&nbsp;❓ Quel est le momentum ?</div>
+        </div>
+        <div class="mat-options" id="mopts-daily-dir">
+          <button class="mat-opt" onclick="selectMatOpt(this,'daily-dir','bull','sel-green')">📈 Haussière</button>
+          <button class="mat-opt" onclick="selectMatOpt(this,'daily-dir','bear','sel-bear')">📉 Baissière</button>
+          <button class="mat-opt" onclick="selectMatOpt(this,'daily-dir','doji','sel')">➖ Doji / Indécis</button>
+        </div>
+        <div class="mat-options" id="mopts-daily-mom">
+          <button class="mat-opt" onclick="selectMatOpt(this,'daily-mom','fort','sel-green')">💥 Fort</button>
+          <button class="mat-opt" onclick="selectMatOpt(this,'daily-mom','faible','sel')">🌫️ Faible</button>
+          <button class="mat-opt" onclick="selectMatOpt(this,'daily-mom','rejet','sel-bear')">↩️ Rejet</button>
+        </div>
+        <textarea class="mat-textarea" id="mtxt-daily" rows="3" placeholder='Ex: "Bitcoin clôture en baisse avec une bougie Daily vendeuse avec rejet en mèche haute."' oninput="checkMatStep(1)"></textarea>
+      </div>
+    </div>
+
+    <!-- STEP 2 : H4 STRUCTURE -->
+    <div class="mat-step" id="mstep-2">
+      <div class="mat-step-header" onclick="toggleMatStep(2)">
+        <div class="mat-step-num">02</div>
+        <div>
+          <div class="mat-step-title">Structure H4</div>
+          <div class="mat-step-subtitle">RANGE · TENDANCE · PHASE</div>
+        </div>
+        <div class="mat-step-check" id="mcheck-2">—</div>
+      </div>
+      <div class="mat-step-body">
+        <div class="mat-step-hint">
+          <div class="mat-hint-q">❓ Le prix est en range, tendance ou retournement ?&nbsp;&nbsp;❓ Quelle est la phase de marché ?</div>
+        </div>
+        <div class="mat-options" id="mopts-h4-phase">
+          <button class="mat-opt" onclick="selectMatOpt(this,'h4-phase','range','sel')">↔️ Range</button>
+          <button class="mat-opt" onclick="selectMatOpt(this,'h4-phase','bull','sel-green')">🔼 Tendance haussière</button>
+          <button class="mat-opt" onclick="selectMatOpt(this,'h4-phase','bear','sel-bear')">🔽 Tendance baissière</button>
+          <button class="mat-opt" onclick="selectMatOpt(this,'h4-phase','retour','sel')">🔄 Retournement</button>
+        </div>
+        <textarea class="mat-textarea" id="mtxt-h4" rows="3" placeholder='Ex: "Le prix évolue dans un range H4 entre 65k et 72k. Structure haussière intacte."' oninput="checkMatStep(2)"></textarea>
+      </div>
+    </div>
+
+    <!-- STEP 3 : LIQUIDITÉS -->
+    <div class="mat-step" id="mstep-3">
+      <div class="mat-step-header" onclick="toggleMatStep(3)">
+        <div class="mat-step-num">03</div>
+        <div>
+          <div class="mat-step-title">Liquidités</div>
+          <div class="mat-step-subtitle">BSL · SSL · EQUAL HIGHS/LOWS</div>
+        </div>
+        <div class="mat-step-check" id="mcheck-3">—</div>
+      </div>
+      <div class="mat-step-body">
+        <div class="mat-step-hint">
+          <div class="mat-hint-q">🎯 Cherche : anciens highs · anciens lows · equal highs · equal lows · BSL/SSL visible</div>
+        </div>
+        <div class="mat-options" id="mopts-liq">
+          <button class="mat-opt" onclick="toggleMatMulti(this,'liq','bsl-taken')">✅ BSL livrée</button>
+          <button class="mat-opt" onclick="toggleMatMulti(this,'liq','ssl-taken')">✅ SSL livrée</button>
+          <button class="mat-opt" onclick="toggleMatMulti(this,'liq','bsl-above')">⬆️ BSL au-dessus</button>
+          <button class="mat-opt" onclick="toggleMatMulti(this,'liq','ssl-below')">⬇️ SSL en-dessous</button>
+          <button class="mat-opt" onclick="toggleMatMulti(this,'liq','eq-highs')">〰️ Equal Highs</button>
+          <button class="mat-opt" onclick="toggleMatMulti(this,'liq','eq-lows')">〰️ Equal Lows</button>
+        </div>
+        <textarea class="mat-textarea" id="mtxt-liq" rows="3" placeholder='Ex: "BSL à 72,300$ déjà livrée. SSL à 64k toujours intacte. Equal lows visible à 65k."' oninput="checkMatStep(3)"></textarea>
+      </div>
+    </div>
+
+    <!-- STEP 4 : ZONES -->
+    <div class="mat-step" id="mstep-4">
+      <div class="mat-step-header" onclick="toggleMatStep(4)">
+        <div class="mat-step-num">04</div>
+        <div>
+          <div class="mat-step-title">Zones Clés</div>
+          <div class="mat-step-subtitle">FVG · OB · POI · FIBONACCI</div>
+        </div>
+        <div class="mat-step-check" id="mcheck-4">—</div>
+      </div>
+      <div class="mat-step-body">
+        <div class="mat-step-hint">
+          <div class="mat-hint-q">🗺️ Trace : FVG Weekly/Daily/H4 · Order Blocks · Breaker Blocks · 50% Fibonacci</div>
+        </div>
+        <div class="mat-options" id="mopts-zones">
+          <button class="mat-opt" onclick="toggleMatMulti(this,'zones','fvg-w')">FVG Weekly</button>
+          <button class="mat-opt" onclick="toggleMatMulti(this,'zones','fvg-d')">FVG Daily</button>
+          <button class="mat-opt" onclick="toggleMatMulti(this,'zones','fvg-h4')">FVG H4</button>
+          <button class="mat-opt" onclick="toggleMatMulti(this,'zones','ob-bull')">OB Haussier</button>
+          <button class="mat-opt" onclick="toggleMatMulti(this,'zones','ob-bear')">OB Baissier</button>
+          <button class="mat-opt" onclick="toggleMatMulti(this,'zones','breaker')">Breaker Block</button>
+          <button class="mat-opt" onclick="toggleMatMulti(this,'zones','fib50')">Fibo 50%</button>
+          <button class="mat-opt" onclick="toggleMatMulti(this,'zones','poi')">POI Clé</button>
+        </div>
+        <textarea class="mat-textarea" id="mtxt-zones" rows="3" placeholder='Ex: "FVG Daily bullish à 67,200$. OB H4 haussier à 65,500$. Prix sur 50% Fibonacci de l'impulsion."' oninput="checkMatStep(4)"></textarea>
+      </div>
+    </div>
+
+    <!-- STEP 5 : SCÉNARIOS -->
+    <div class="mat-step" id="mstep-5">
+      <div class="mat-step-header" onclick="toggleMatStep(5)">
+        <div class="mat-step-num">05</div>
+        <div>
+          <div class="mat-step-title">2 Scénarios</div>
+          <div class="mat-step-subtitle">SI/ALORS · HAUSSIER & BAISSIER</div>
+        </div>
+        <div class="mat-step-check" id="mcheck-5">—</div>
+      </div>
+      <div class="mat-step-body">
+        <div class="mat-step-hint">
+          <div class="mat-hint-q">📐 Ne prédit pas — réagis. Toujours deux scénarios conditionnels.</div>
+        </div>
+        <div class="mat-scenario-grid">
+          <div class="mat-scenario bull">
+            <div class="mat-scen-label">📈 SCÉNARIO HAUSSIER</div>
+            <textarea class="mat-textarea" id="mtxt-bull" rows="4" placeholder="Si [niveau] tient → retour vers [cible]&#10;Ex: Si 65k tient → retour 70k" oninput="checkMatStep(5)"></textarea>
+          </div>
+          <div class="mat-scenario bear">
+            <div class="mat-scen-label">📉 SCÉNARIO BAISSIER</div>
+            <textarea class="mat-textarea" id="mtxt-bear" rows="4" placeholder="Si [niveau] casse → extension vers [cible]&#10;Ex: Si 65k casse → 62k" oninput="checkMatStep(5)"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 6 : BIAIS -->
+    <div class="mat-step" id="mstep-6">
+      <div class="mat-step-header" onclick="toggleMatStep(6)">
+        <div class="mat-step-num">06</div>
+        <div>
+          <div class="mat-step-title">Biais du Jour</div>
+          <div class="mat-step-subtitle">DIRECTION STATISTIQUEMENT PROBABLE</div>
+        </div>
+        <div class="mat-step-check" id="mcheck-6">—</div>
+      </div>
+      <div class="mat-step-body">
+        <div class="mat-step-hint">
+          <div class="mat-hint-q">⚠️ Ce n'est pas un signal — c'est la direction la plus probable selon ta lecture.</div>
+        </div>
+        <div class="mat-options" id="mopts-biais">
+          <button class="mat-opt" onclick="selectMatOpt(this,'biais','bull','sel-green')">📈 Biais Haussier</button>
+          <button class="mat-opt" onclick="selectMatOpt(this,'biais','bear','sel-bear')">📉 Biais Baissier</button>
+          <button class="mat-opt" onclick="selectMatOpt(this,'biais','neutre','sel')">➖ Biais Neutre</button>
+        </div>
+        <textarea class="mat-textarea" id="mtxt-biais" rows="2" placeholder='Ex: "Biais haussier tant que 67k tient en clôture H4."' oninput="checkMatStep(6)"></textarea>
+      </div>
+    </div>
+
+    <!-- STEP 7 : NEWS -->
+    <div class="mat-step" id="mstep-7">
+      <div class="mat-step-header" onclick="toggleMatStep(7)">
+        <div class="mat-step-num">07</div>
+        <div>
+          <div class="mat-step-title">News & Macro</div>
+          <div class="mat-step-subtitle">AGENDA ÉCONOMIQUE · CORRÉLATIONS</div>
+        </div>
+        <div class="mat-step-check" id="mcheck-7">—</div>
+      </div>
+      <div class="mat-step-body">
+        <div class="mat-step-hint">
+          <div class="mat-hint-q">📰 Coche les news du jour · NASDAQ ↓ → BTC ↓ &nbsp;|&nbsp; Risk off → Gold ↑</div>
+        </div>
+        <div class="mat-news-grid">
+          <div class="mat-news-item high" onclick="toggleMatNews(this)"><div class="mat-news-dot"></div><div class="mat-news-name">CPI</div></div>
+          <div class="mat-news-item high" onclick="toggleMatNews(this)"><div class="mat-news-dot"></div><div class="mat-news-name">NFP</div></div>
+          <div class="mat-news-item high" onclick="toggleMatNews(this)"><div class="mat-news-dot"></div><div class="mat-news-name">FOMC</div></div>
+          <div class="mat-news-item high" onclick="toggleMatNews(this)"><div class="mat-news-dot"></div><div class="mat-news-name">PCE</div></div>
+          <div class="mat-news-item medium" onclick="toggleMatNews(this)"><div class="mat-news-dot"></div><div class="mat-news-name">ADP</div></div>
+          <div class="mat-news-item medium" onclick="toggleMatNews(this)"><div class="mat-news-dot"></div><div class="mat-news-name">PPI</div></div>
+          <div class="mat-news-item medium" onclick="toggleMatNews(this)"><div class="mat-news-dot"></div><div class="mat-news-name">ISM</div></div>
+          <div class="mat-news-item low" onclick="toggleMatNews(this)"><div class="mat-news-dot"></div><div class="mat-news-name">Pas de news</div></div>
+        </div>
+        <div class="mat-options" id="mopts-correl">
+          <button class="mat-opt" onclick="toggleMatMulti(this,'correl','nasdaq-up')">📈 NASDAQ ↑</button>
+          <button class="mat-opt" onclick="toggleMatMulti(this,'correl','nasdaq-down')">📉 NASDAQ ↓</button>
+          <button class="mat-opt" onclick="toggleMatMulti(this,'correl','risk-on')">✅ Risk On</button>
+          <button class="mat-opt" onclick="toggleMatMulti(this,'correl','risk-off')">🔴 Risk Off</button>
+        </div>
+        <textarea class="mat-textarea" id="mtxt-news" rows="2" placeholder='Ex: "NFP ce soir à 14h30. NASDAQ en légère baisse. Risk off ambiant."' oninput="checkMatStep(7)"></textarea>
+      </div>
+    </div>
+
+  </div><!-- end mat-steps -->
+
+  <!-- SUMMARY -->
+  <div id="matSummaryWrap" style="display:none"></div>
+
+  <div class="mat-action-bar">
+    <button class="btn green" onclick="generateMatSummary()">📜 Sceller le Parchemin</button>
+    <button class="btn" onclick="exportMatPDF()">📄 Exporter PDF</button>
+    <button class="btn" id="matHistBtn" onclick="openMatHistory()" style="margin-left:auto">📚 Historique</button>
+  </div>
+
+  <!-- HISTORY -->
+  <div id="matHistoryWrap" style="display:none;margin-top:28px"></div>
+
+</div>
+<footer class="site-footer"><div class="ft-torii">⛩️</div><div class="ft-title">THE TRADER'S TEMPLE · V2</div></footer>
+</div>
+
+<!-- ============================================================
+     PAGE : PLAN
+     ============================================================ -->
+<div class="page" id="page-plan">
+<div class="wrap">
+
+  <div style="display:flex;align-items:center;justify-content:flex-end;margin-bottom:8px">
+    <button class="plan-edit-btn" onclick="togglePlanEdit()">✏️ Modifier le Plan</button>
+  </div>
+
+  <div class="sec-hdr reveal"><span class="sec-num">01</span><h2 class="sec-title">Actifs & Sessions</h2><div class="sec-line"></div></div>
+  <div class="g2 reveal">
+    <div>
+      <div class="sess-strip"><div class="sess-t">09h → 12h</div><div class="sess-sep"></div><div class="sess-d">Session Europe — Morning momentum</div></div>
+      <div class="sess-strip"><div class="sess-t">14h → 18h</div><div class="sess-sep"></div><div class="sess-d">Overlap EU/US — Forte liquidité</div></div>
+      <div style="margin-top:12px"><span class="tag no">❌ Hors horaires = interdit</span><span class="tag no">❌ Fatigue = stop</span></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Limites journalières</div>
+      <div class="kv"><span>Max plans / jour</span><span class="mono plan-editable" data-key="max_plans_jour" contenteditable="false" style="color:var(--gold)">2</span></div>
+      <div class="kv"><span>Max plans / semaine</span><span class="mono plan-editable" data-key="max_plans_sem" contenteditable="false" style="color:var(--gold)">6</span></div>
+      <div class="kv"><span>Stop journée (TP)</span><span class="mono plan-editable" data-key="stop_tp" contenteditable="false" style="color:var(--green)">2 TP</span></div>
+      <div class="kv"><span>Stop journée (SL)</span><span class="mono plan-editable" data-key="stop_sl" contenteditable="false" style="color:var(--red)">2 SL</span></div>
+    </div>
+  </div>
+
+  <div style="height:56px"></div>
+  <div class="sec-hdr reveal"><span class="sec-num">02</span><h2 class="sec-title">Structure Multi-Timeframe</h2><div class="sec-line"></div></div>
+  <div class="tf-block reveal">
+    <div class="tf-title">🔹 Swing Intraday</div>
+    <div class="tf-grid">
+      <div class="tf-item"><div class="tf-label">H4</div><div class="tf-desc">Biais directionnel<br>Zone principale</div></div>
+      <div class="tf-item"><div class="tf-label">M15</div><div class="tf-desc">Zone d'exécution<br>OB + Structure</div></div>
+      <div class="tf-item"><div class="tf-label">M1/M5</div><div class="tf-desc">Timing d'entrée</div></div>
+    </div>
+  </div>
+  <div class="tf-block reveal">
+    <div class="tf-title">🔸 Scalp Directionnel</div>
+    <div class="tf-grid">
+      <div class="tf-item"><div class="tf-label">M15</div><div class="tf-desc">Biais directio-nnel</div></div>
+      <div class="tf-item"><div class="tf-label">M15</div><div class="tf-desc">Zone d'exécution</div></div>
+      <div class="tf-item"><div class="tf-label">M1</div><div class="tf-desc">Entrée</div></div>
+    </div>
+  </div>
+  <div class="rbox reveal">🎌 Je trade <strong style="color:var(--white)">UNIQUEMENT</strong> dans une zone H4 ou M15 — OB, IMB ou niveau propre. <strong style="color:var(--red)">Jamais en plein milieu de nulle part.</strong></div>
+
+  <div style="height:56px"></div>
+  <div class="sec-hdr reveal"><span class="sec-num">03</span><h2 class="sec-title">Modèles d'Entrée</h2><div class="sec-line"></div></div>
+  <div class="rbox reveal" style="margin-bottom:24px">
+    🕐 Ces modèles se lisent et s'exécutent sur <strong style="color:var(--gold)">M1 ou M5</strong> — une fois que le prix est arrivé sur ta zone <strong style="color:var(--white)">M15</strong>. Tu descends sur M1/M5 pour attendre que le mini-modèle se forme avant d'entrer.
+  </div>
+  <div class="g2 reveal">
+    <div class="setup-block">
+      <div class="setup-grade">Setup A+</div>
+      <div class="ctitle" style="margin-bottom:4px">Entrée Directe</div>
+      <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--text-dim);letter-spacing:1px;margin-bottom:14px">LU SUR M1 / M5</div>
+      <ul class="steps">
+        <li><div class="snum">01</div>Sweep de liquidité</li>
+        <li><div class="snum">02</div>Market Shift (BOS)</li>
+        <li><div class="snum">03</div>Clôture dans le sens du biais</li>
+        <li><div class="snum">04</div>Entrée à la clôture</li>
+      </ul>
+    </div>
+    <div class="setup-block" style="border-color:var(--gold-dim)">
+      <div class="setup-grade" style="background:rgba(201,168,67,.09)">Setup A++</div>
+      <div class="ctitle" style="margin-bottom:4px">Entrée Sniper</div>
+      <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--text-dim);letter-spacing:1px;margin-bottom:14px">LU SUR M1 / M5 · ZONE M15</div>
+      <ul class="steps">
+        <li><div class="snum">01</div>Sweep de liquidité</li>
+        <li><div class="snum">02</div>Market Shift (BOS)</li>
+        <li><div class="snum">03</div>Zone créée — OB <span style="color:var(--gold-dim);font-size:11px">ou</span> IMB</li>
+        <li><div class="snum">04</div>Retest de la zone</li>
+        <li><div class="snum">05</div>Clôture de confirmation</li>
+        <li><div class="snum">06</div>Entrée sans hésitation</li>
+      </ul>
+      <div style="margin-top:18px;display:flex;flex-direction:column;gap:8px">
+        <div style="padding:10px 14px;border:1px solid rgba(212,168,67,.3);background:rgba(212,168,67,.05)">
+          <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--gold);margin-bottom:6px">VARIANTE 1 — ORDER BLOCK</div>
+          <div style="font-size:15px;color:var(--text-dim);line-height:1.8">Dernière bougie baissière avant le BOS haussier (ou inverse). Entrée au retest de la mèche ou du corps selon la structure.</div>
+        </div>
+        <div style="padding:10px 14px;border:1px solid rgba(61,220,132,.2);background:rgba(61,220,132,.04)">
+          <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--green);margin-bottom:6px">VARIANTE 2 — IMBALANCE (FVG)</div>
+          <div style="font-size:15px;color:var(--text-dim);line-height:1.8">Déséquilibre laissé par le BOS. Entrée au retest du gap — idéalement sur le 50% ou le bord inférieur de l'IMB.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="g2 reveal" style="margin-top:10px">
+    <div class="rbox danger">❌ <strong style="color:var(--red)">Pin bar seule</strong> — INTERDIT</div>
+    <div class="rbox danger">❌ <strong style="color:var(--red)">Entrée au feeling</strong> — INTERDIT</div>
+  </div>
+
+  <div style="height:56px"></div>
+  <div class="sec-hdr reveal"><span class="sec-num">04</span><h2 class="sec-title">Gestion du Risque</h2><div class="sec-line"></div></div>
+  <div class="g2 reveal">
+    <div class="card">
+      <div class="ctitle">Paramètres</div>
+      <div class="kv"><span>Risque / plan</span><span class="mono plan-editable" data-key="risque_plan" contenteditable="false" style="color:var(--gold);font-size:16px">1R</span></div>
+      <div class="kv"><span>Risque / TP</span><span class="mono" style="color:var(--gold)">~0,33R</span></div>
+      <div class="kv"><span>BE automatique</span><span style="color:var(--green)">Après TP1</span></div>
+      <div class="kv"><span>Structure</span><span>1 plan = 3 TP</span></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Règles Retake</div>
+      <div class="kv"><span style="color:var(--green)">✓ SL pris par mèche</span></div>
+      <div class="kv"><span style="color:var(--green)">✓ Structure intacte</span></div>
+      <div class="kv"><span style="color:var(--green)">✓ Nouvelle confirmation</span></div>
+      <div style="margin-top:12px;padding:9px;border:1px solid var(--gold-dim);background:var(--gold-faint)"><span class="mono" style="font-size:11px;color:var(--gold)">📌 1 ZONE = MAX 2 TENTATIVES</span></div>
+    </div>
+  </div>
+
+  <div style="height:56px"></div>
+  <div class="sec-hdr reveal"><span class="sec-num">05</span><h2 class="sec-title">Drawdown Management</h2><div class="sec-line"></div></div>
+  <div style="text-align:center;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--gold-dim);margin-bottom:18px" class="reveal">COMPTE 5 000 €</div>
+  <div class="g4 reveal">
+    <div class="zone-card zg"><div class="z-emoji">🟩</div><div class="z-range plan-editable" data-key="z1_range" contenteditable="false">5000€ → 4800€</div><div class="z-risk plan-editable" data-key="z1_risk" contenteditable="false">1R</div><div class="z-rules plan-editable" data-key="z1_rules" contenteditable="false">Max 4 SL consécutifs<br>Swing + Scalp autorisés</div></div>
+    <div class="zone-card zo"><div class="z-emoji">🟧</div><div class="z-range plan-editable" data-key="z2_range" contenteditable="false">4800€ → 4700€</div><div class="z-risk plan-editable" data-key="z2_risk" contenteditable="false">0,75R</div><div class="z-rules plan-editable" data-key="z2_rules" contenteditable="false">Max 3 SL consécutifs<br>Pas de scalp</div></div>
+    <div class="zone-card zr"><div class="z-emoji">🟥</div><div class="z-range plan-editable" data-key="z3_range" contenteditable="false">4700€ → 4600€</div><div class="z-risk plan-editable" data-key="z3_risk" contenteditable="false">0,5R</div><div class="z-rules plan-editable" data-key="z3_rules" contenteditable="false">1 trade/jour<br>Swing uniquement</div></div>
+    <div class="zone-card zn"><div class="z-emoji">⬛</div><div class="z-range">4600€ → 4500€</div><div class="z-risk">0,25R</div><div class="z-rules">2 jours OFF<br>A++ uniquement</div></div>
+  </div>
+
+  <div style="height:56px"></div>
+  <div class="sec-hdr reveal"><span class="sec-num">06</span><h2 class="sec-title">Take Profits</h2><div class="sec-line"></div></div>
+  <div class="card reveal" style="padding:28px">
+    <div class="tp-row"><div class="tp-lbl">TP1</div><div class="tp-bar"><div class="tp-fill" style="width:16%"></div></div><div class="tp-info"><span class="mono plan-editable" data-key="tp1_r" contenteditable="false" style="color:var(--gold)">1R</span> — <span class="plan-editable" data-key="tp1_desc" contenteditable="false">Sécurité · BE</span></div></div>
+    <div class="tp-row"><div class="tp-lbl">TP2</div><div class="tp-bar"><div class="tp-fill" style="width:50%"></div></div><div class="tp-info"><span class="mono plan-editable" data-key="tp2_r" contenteditable="false" style="color:var(--gold)">3R</span> — <span class="plan-editable" data-key="tp2_desc" contenteditable="false">Respiration</span></div></div>
+    <div class="tp-row"><div class="tp-lbl">TP3</div><div class="tp-bar"><div class="tp-fill" style="width:100%;background:linear-gradient(90deg,var(--gold-dim),var(--gold-light))"></div></div><div class="tp-info"><span class="mono plan-editable" data-key="tp3_r" contenteditable="false" style="color:var(--gold-light)">6R+</span> — <span class="plan-editable" data-key="tp3_desc" contenteditable="false">Laisser courir</span></div></div>
+    <div style="margin-top:16px;padding:12px;border:1px solid rgba(201,168,76,.12);background:var(--gold-faint);font-size:15px;color:var(--text-dim)">🔑 TP3 ouvert — laisser courir tant que la structure tient.</div>
+  </div>
+
+  <div style="height:56px"></div>
+  <div class="sec-hdr reveal"><span class="sec-num">07</span><h2 class="sec-title">Psychologie & Checklist</h2><div class="sec-line"></div></div>
+  <div class="reveal">
+    <div class="ctitle" style="margin-bottom:12px">Checklist avant chaque trade</div>
+    <ul class="chk">
+      <li><div class="chk-ico">?</div>Suis-je dans ma zone ?</li>
+      <li><div class="chk-ico">?</div>Ai-je un sweep + MS confirmé ?</li>
+      <li><div class="chk-ico">?</div>Ai-je une clôture confirmée ?</li>
+      <li><div class="chk-ico">?</div>Suis-je dans mes horaires autorisés ?</li>
+      <li><div class="chk-ico">?</div>Suis-je émotionnellement stable ?</li>
+    </ul>
+    <div style="margin-top:10px;padding:12px 18px;border:1px solid var(--red-border);background:var(--red-bg);font-size:15px">❌ Si une réponse = <strong style="color:var(--red)">NON</strong> → Pas de trade.</div>
+  </div>
+  <div class="banned-grid reveal" style="margin-top:20px">
+    <div class="banned">Revenge trade</div><div class="banned">Overtrade</div><div class="banned">Hors plan</div><div class="banned">Retake ×3</div><div class="banned">Pin bar seule</div><div class="banned">Feeling</div>
+  </div>
+  <div class="mantra reveal">
+    <p class="mantra-txt">« Je ne cherche pas à avoir raison, je laisse le marché me donner raison. Le marché récompense les plus patients. »</p>
+    <p class="mantra-txt" style="font-size:clamp(13px,1.8vw,16px);margin-bottom:18px">Que tu gères 100€, 1 000€ ou 10 000€, la discipline et la rigueur doivent rester exactement les mêmes.</p>
+    <div class="mantra-sub">— The Trader's Temple · Plan Officiel</div>
+  </div>
+
+</div>
+<footer class="site-footer"><div class="ft-torii">⛩️</div><div class="ft-title">THE TRADER'S TEMPLE · V2</div></footer>
+</div>
+
+<!-- ============================================================
+     PAGE : JOURNAL
+     ============================================================ -->
+<div class="page" id="page-journal">
+<div class="wrap">
+  <div class="sec-hdr"><span class="sec-num">—</span><h2 class="sec-title">📋 Journal & Stats</h2><div class="sec-line"></div></div>
+
+  <!-- DATA SAFETY BAR -->
+  <div class="data-bar">
+    <span class="data-bar-label">💾 Données :</span>
+    <button class="data-btn export" onclick="exportAll()">⬇ Exporter tout (JSON)</button>
+    <button class="data-btn export" onclick="exportPDF()" style="border-color:var(--red-border);color:var(--red)">📎 Export PDF</button>
+    <button class="data-btn import" onclick="document.getElementById('importFileInput').click()">⬆ Importer backup</button>
+    <input type="file" id="importFileInput" accept=".json" onchange="importAll(this)">
+    <button class="data-btn danger" onclick="dangerReset()">🗑 Reset</button>
+    <span class="data-info" id="dataInfo">—</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchJTab('journal')">📋 Journal</button>
+    <button class="tab-btn" onclick="switchJTab('mensuel')">📅 Mensuel</button>
+    <button class="tab-btn" onclick="switchJTab('graphiques')">📈 Graphiques</button>
+    <button class="tab-btn" onclick="switchJTab('stats')">📆 Périodes</button>
+    <button class="tab-btn" onclick="switchJTab('records')">🏆 Records</button>
+    <button class="tab-btn" onclick="switchJTab('heatmap')">🕐 Heatmap</button>
+    <button class="tab-btn" onclick="switchJTab('simulator')">📈 Simulateur</button>
+    <button class="tab-btn" onclick="switchJTab('badges')">🏅 Badges</button>
+  </div>
+
+  <!-- TAB JOURNAL -->
+  <div id="jtab-journal" class="tab-panel active">
+    <div class="form-wrap">
+      <div class="ctitle" style="margin-bottom:16px">➕ Nouveau Trade</div>
+      <div class="form-grid">
+        <div class="fg"><label class="flbl">Jour</label><input type="date" class="finput" id="fDate"></div>
+        <div class="fg"><label class="flbl">Actif</label>
+          <select class="fsel" id="fAsset"><option value="BTC/USD">BTC/USD</option><option value="XAU/USD">XAU/USD</option></select></div>
+        <div class="fg"><label class="flbl">Session</label>
+          <select class="fsel" id="fSession"><option>Asian.KZ</option><option>LDN.KZ</option><option>NY.AM</option><option>NY.PM</option></select></div>
+        <div class="fg"><label class="flbl">Setup</label>
+          <select class="fsel" id="fSetup"><option>A-</option><option>A</option><option>A+</option><option>A++</option><option>Scalp</option></select></div>
+        <div class="fg"><label class="flbl">Zone / POI 1</label>
+          <select class="fsel" id="fPoi1"><option value="">— aucune —</option><option>H4 OB</option><option>H4 IMB</option><option>M15 OB</option><option>M15 IMB</option></select></div>
+        <div class="fg"><label class="flbl">Zone / POI 2</label>
+          <select class="fsel" id="fPoi2"><option value="">— aucune —</option><option>H4 OB</option><option>H4 IMB</option><option>M15 OB</option><option>M15 IMB</option></select></div>
+        <div class="fg"><label class="flbl">Direction</label>
+          <select class="fsel" id="fDir"><option>LONG</option><option>SHORT</option></select></div>
+        <div class="fg"><label class="flbl">TP atteint</label>
+          <select class="fsel" id="fResult" onchange="syncResultGain()"><option>TP1</option><option>TP2</option><option>TP3</option><option>SL</option><option>BE</option></select></div>
+        <div class="fg"><label class="flbl">Risque (R)</label><input type="number" class="finput" id="fRisk" value="1" step="0.25"></div>
+        <div class="fg"><label class="flbl">Gain/Perte (R)</label><input type="number" class="finput" id="fGain" placeholder="ex: 3" step="0.1" oninput="syncGainResult()"></div>
+        <div class="fg"><label class="flbl">RR Visé</label><input type="number" class="finput" id="fRR" placeholder="ex: 6" step="0.5"></div>
+        <div class="fg"><label class="flbl">Capital après (€)</label><input type="number" class="finput" id="fCapital" placeholder="ex: 5047" step="0.01"></div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+        <div class="flbl">Respect du plan :</div>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:16px"><input type="radio" name="fPlan" value="OUI" checked style="accent-color:var(--green)"> <span style="color:var(--green)">✅ OUI</span></label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:16px"><input type="radio" name="fPlan" value="NON" style="accent-color:var(--red)"> <span style="color:var(--red)">❌ NON</span></label>
+      </div>
+      <div style="margin-bottom:16px">
+        <div class="flbl" style="margin-bottom:7px">Erreurs (multi-select) :</div>
+        <div class="err-grid" id="errChips">
+          <div class="err-chip" onclick="toggleErr(this,'FOMO')">FOMO</div>
+          <div class="err-chip" onclick="toggleErr(this,'Revenge trade')">Revenge trade</div>
+          <div class="err-chip" onclick="toggleErr(this,'Hors zone')">Hors zone</div>
+          <div class="err-chip" onclick="toggleErr(this,'Hors session')">Hors session</div>
+          <div class="err-chip" onclick="toggleErr(this,'Mauvaise structure')">Mauvaise structure</div>
+          <div class="err-chip" onclick="toggleErr(this,'Pas de confirmation M1')">Pas de confirmation M1</div>
+          <div class="err-chip" onclick="toggleErr(this,'Trop impatient')">Trop impatient</div>
+          <div class="err-chip" onclick="toggleErr(this,'Trop gourmand')">Trop gourmand</div>
+          <div class="err-chip" onclick="toggleErr(this,'Risque trop élevé')">Risque trop élevé</div>
+          <div class="err-chip" onclick="toggleErr(this,'Overtrade')">Overtrade</div>
+          <div class="err-chip" onclick="toggleErr(this,'Direction mauvaise')">Direction mauvaise</div>
+          <div class="err-chip" onclick="toggleErr(this,'Trade émotionnel')">Trade émotionnel</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end"><button class="btn" onclick="addTrade()">+ Ajouter le trade</button></div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-val" id="kWR">—</div><div class="kpi-lbl">Winrate</div></div>
+      <div class="kpi"><div class="kpi-val" id="kTrades">0</div><div class="kpi-lbl">Trades</div></div>
+      <div class="kpi"><div class="kpi-val" id="kGain">—</div><div class="kpi-lbl">Gain total R</div></div>
+      <div class="kpi"><div class="kpi-val" id="kStreak">—</div><div class="kpi-lbl">Série</div></div>
+      <div class="kpi"><div class="kpi-val" id="kPlan">—</div><div class="kpi-lbl">Plan respecté</div></div>
+      <div class="kpi"><div class="kpi-val" id="kZone">—</div><div class="kpi-lbl">Zone</div></div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th>Score</th><th>Jour</th><th>Actif</th><th>Session</th><th>Setup</th><th>Zone/POI</th><th>Dir.</th><th>TP</th><th>Risk R</th><th>Gain R</th><th>RR Visé</th><th>Plan</th><th>Erreurs</th><th>Capital</th><th>Détail</th><th>✏️</th><th></th>
+        </tr></thead>
+        <tbody id="tBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB MENSUEL -->
+  <div id="jtab-mensuel" class="tab-panel">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Mois</th><th>Trades</th><th>Wins</th><th>WR%</th><th>Gain R</th><th>Capital fin</th><th>Zone</th></tr></thead>
+        <tbody id="monBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB GRAPHIQUES -->
+  <div id="jtab-graphiques" class="tab-panel">
+    <div id="chartsEmpty" class="empty-st"><div class="empty-icon">📈</div>Ajoute des trades pour voir tes graphiques.</div>
+    <div id="chartsWrap" style="display:none">
+      <div class="charts-wrap">
+        <div class="chart-box"><div class="chart-title">Courbe de Capital</div><canvas id="cCapital"></canvas></div>
+        <div class="chart-box"><div class="chart-title">Distribution Résultats</div><canvas id="cResult"></canvas></div>
+      </div>
+      <div class="charts-wrap">
+        <div class="chart-box"><div class="chart-title">P&L par Setup (R)</div><canvas id="cSetup"></canvas></div>
+        <div class="chart-box"><div class="chart-title">Erreurs fréquentes</div><canvas id="cErrors"></canvas></div>
+      </div>
+      <div class="charts-wrap">
+        <div class="chart-box"><div class="chart-title">Performance par Session</div><canvas id="cSession"></canvas></div>
+        <div class="chart-box"><div class="chart-title">RR Visé vs Obtenu</div><canvas id="cRR"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB STATS PAR PÉRIODE -->
+  <div id="jtab-stats" class="tab-panel">
+    <div class="period-tabs">
+      <button class="period-tab active" onclick="switchPeriod('week',this)">Cette semaine</button>
+      <button class="period-tab" onclick="switchPeriod('month',this)">Ce mois</button>
+      <button class="period-tab" onclick="switchPeriod('3months',this)">3 derniers mois</button>
+      <button class="period-tab" onclick="switchPeriod('all',this)">Tout temps</button>
+    </div>
+    <div class="period-kpis" id="periodKpis"></div>
+    <div style="background:var(--panel);border:1px solid var(--border);padding:22px;margin-bottom:16px">
+      <div class="chart-title" style="margin-bottom:12px">P&L sur la période</div>
+      <canvas id="cPeriodPL" height="80"></canvas>
+    </div>
+    <div style="background:var(--panel);border:1px solid var(--border);padding:22px">
+      <div class="chart-title" style="margin-bottom:12px">Meilleurs setups sur la période</div>
+      <div id="periodSetups"></div>
+    </div>
+  </div>
+
+  <!-- TAB RECORDS -->
+  <div id="jtab-records" class="tab-panel">
+    <p style="color:var(--text-dim);font-style:italic;margin-bottom:24px;font-size:16px">Tes meilleures performances. Ce que le temple garde en mémoire.</p>
+    <div class="record-grid" id="recordGrid"></div>
+  </div>
+
+  <!-- TAB HEATMAP -->
+  <div id="jtab-heatmap" class="tab-panel">
+    <p style="color:var(--text-dim);font-style:italic;margin-bottom:20px;font-size:16px">Tes meilleures heures de trading. Plus la case est dorée, meilleur est ton P/L sur ce créneau.</p>
+    <div id="heatmapWrap"></div>
+    <div class="heatmap-legend" id="heatmapLegend"></div>
+    <div style="margin-top:20px;padding:16px;background:var(--panel);border:1px solid var(--border)" id="heatmapInsight"></div>
+  </div>
+
+  <!-- TAB SIMULATEUR -->
+  <div id="jtab-simulator" class="tab-panel">
+    <p style="color:var(--text-dim);font-style:italic;margin-bottom:20px;font-size:16px">Projette ta croissance future selon ton winrate, ton RR moyen et ton risque par trade.</p>
+    <div class="sim-controls">
+      <div class="sim-field"><label class="sim-lbl">Capital initial (€)</label><input class="sim-input" id="simCapital" type="number" value="5000" oninput="runSimulator()"></div>
+      <div class="sim-field"><label class="sim-lbl">Winrate (%)</label><input class="sim-input" id="simWR" type="number" value="60" oninput="runSimulator()"></div>
+      <div class="sim-field"><label class="sim-lbl">RR moyen</label><input class="sim-input" id="simRR" type="number" value="2" step="0.1" oninput="runSimulator()"></div>
+      <div class="sim-field"><label class="sim-lbl">Risque / trade (%)</label><input class="sim-input" id="simRisk" type="number" value="1" step="0.1" oninput="runSimulator()"></div>
+      <div class="sim-field"><label class="sim-lbl">Trades / mois</label><input class="sim-input" id="simTPM" type="number" value="20" oninput="runSimulator()"></div>
+      <div class="sim-field"><label class="sim-lbl">Durée (mois)</label><input class="sim-input" id="simMonths" type="number" value="12" oninput="runSimulator()"></div>
+    </div>
+    <div class="sim-result-bar" id="simKpis"></div>
+    <div style="background:var(--panel);border:1px solid var(--border);padding:22px"><canvas id="cSimulator" height="100"></canvas></div>
+    <div id="simInsight" style="margin-top:14px;padding:14px 18px;border:1px solid var(--border);background:var(--panel);font-size:15px;color:var(--text-dim);font-style:italic;display:none"></div>
+  </div>
+
+  <!-- TAB BADGES -->
+  <div id="jtab-badges" class="tab-panel">
+    <p style="color:var(--text-dim);font-style:italic;margin-bottom:24px;font-size:16px">Débloque des achievements en progressant. Chaque badge est une étape dans ton parcours.</p>
+    <div class="badge-grid" id="badgeGrid"></div>
+  </div>
+
+</div>
+<footer class="site-footer"><div class="ft-torii">⛩️</div><div class="ft-title">THE TRADER'S TEMPLE · V2</div></footer>
+</div>
+<div class="page" id="page-review">
+<div class="wrap">
+  <div class="sec-hdr"><span class="sec-num">—</span><h2 class="sec-title">🪞 Review & Analyse</h2><div class="sec-line"></div></div>
+  <p style="color:var(--text-dim);font-style:italic;margin-bottom:32px;font-size:16px">Analyse trimestrielle de ta performance. Chaque quarter, chaque leçon compte.</p>
+  <div class="review-year-tabs" id="reviewYearTabs"></div>
+  <div id="reviewYearPanels"></div>
+</div>
+<footer class="site-footer"><div class="ft-torii">⛩️</div><div class="ft-title">THE TRADER'S TEMPLE · V2</div></footer>
+</div>
+
+<!-- ============================================================
+     PAGE : OUTILS
+     ============================================================ -->
+<div class="page" id="page-outils">
+<div class="wrap">
+  <div class="sec-hdr"><span class="sec-num">—</span><h2 class="sec-title">🧮 Outils du Trader</h2><div class="sec-line"></div></div>
+
+  <!-- CALCULATEUR -->
+  <div style="margin-bottom:56px">
+    <div class="sec-hdr" style="margin-bottom:24px"><span class="sec-num">01</span><h3 class="sec-title" style="font-size:20px">Calculateur de Position</h3><div class="sec-line"></div></div>
+    <p style="color:var(--text-dim);font-style:italic;margin-bottom:24px;font-size:17px">Entre ton capital et ton risque — obtiens la taille de lot exacte.</p>
+    <div class="g2">
+      <div style="background:var(--panel);border:1px solid var(--border);padding:28px;">
+        <div class="ctitle" style="margin-bottom:20px">Paramètres</div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="fg"><label class="flbl">Capital actuel (€)</label><input type="number" class="finput" id="calcCapital" value="5000" step="10" oninput="calcPosition()"></div>
+          <div class="fg">
+            <label class="flbl">Risque (%)</label>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:6px" id="riskBtns">
+              <button onclick="setRisk(0.25)" class="risk-btn" data-r="0.25">0.25%</button>
+              <button onclick="setRisk(0.5)"  class="risk-btn" data-r="0.5">0.5%</button>
+              <button onclick="setRisk(0.75)" class="risk-btn" data-r="0.75">0.75%</button>
+              <button onclick="setRisk(1)"    class="risk-btn active" data-r="1">1%</button>
+            </div>
+            <input type="number" class="finput" id="calcRisk" value="1" step="0.25" min="0.1" max="5" oninput="syncRiskBtns();calcPosition()" style="margin-top:9px">
+          </div>
+          <div class="fg"><label class="flbl">Stop Loss (pips)</label><input type="number" class="finput" id="calcSL" value="20" step="1" oninput="calcPosition()"></div>
+          <div class="fg"><label class="flbl">Actif</label>
+            <select class="fsel" id="calcAsset" onchange="calcPosition()">
+              <option value="GOLD">XAU/USD — Gold (contract 100)</option>
+              <option value="BTC">BTC/USD — Bitcoin (contract 1)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="background:var(--panel);border:1px solid var(--gold-dim);padding:28px;flex:1;">
+          <div class="ctitle" style="margin-bottom:20px">Résultat</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="kv"><span class="mono" style="font-size:11px;letter-spacing:2px;color:var(--text-dim)">RISQUE €</span><span style="font-family:'Cinzel',serif;font-size:20px;color:var(--red)" id="rEuros">—</span></div>
+            <div class="kv"><span class="mono" style="font-size:11px;letter-spacing:2px;color:var(--text-dim)">TAILLE DE LOT</span><span style="font-family:'Cinzel',serif;font-size:26px;color:var(--gold)" id="rLot">—</span></div>
+            <div class="kv"><span class="mono" style="font-size:11px;letter-spacing:2px;color:var(--text-dim)">VALEUR DU PIP</span><span class="mono" style="font-size:15px;color:var(--white)" id="rPip">—</span></div>
+            <div class="kv" style="border:none"><span class="mono" style="font-size:11px;letter-spacing:2px;color:var(--text-dim)">ZONE DRAWDOWN</span><span id="rZone">—</span></div>
+          </div>
+        </div>
+        <div style="background:var(--panel);border:1px solid var(--border);padding:22px;">
+          <div class="ctitle" style="margin-bottom:12px;font-size:10px">Objectifs R/R Cumulatifs</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;" id="rTargets"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SESSION CLOCK -->
+  <div style="margin-bottom:56px">
+    <div class="sec-hdr" style="margin-bottom:24px"><span class="sec-num">02</span><h3 class="sec-title" style="font-size:20px">Session Clock</h3><div class="sec-line"></div></div>
+    <div style="background:var(--panel);border:1px solid var(--border);padding:28px;text-align:center;margin-bottom:18px;">
+      <div class="mono" style="font-size:11px;letter-spacing:4px;color:var(--text-dim);margin-bottom:7px">HEURE PARIS</div>
+      <div style="font-family:'Cinzel',serif;font-size:clamp(32px,6vw,60px);color:var(--gold);letter-spacing:4px;text-shadow:0 0 28px rgba(201,168,76,.28)" id="clockTime">--:--:--</div>
+      <div class="mono" style="font-size:10px;color:var(--text-dim);margin-top:7px;margin-bottom:16px" id="clockDate">—</div>
+      <div style="font-family:'Cinzel',serif;font-size:17px;letter-spacing:2px" id="clockStatus">—</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px" id="sessionCards"></div>
+    <div style="background:var(--panel);border:1px solid var(--border);padding:18px 22px;display:flex;align-items:center;gap:14px" id="nextSessionBox">
+      <span style="font-size:22px">⏳</span>
+      <div>
+        <div class="mono" style="font-size:10px;letter-spacing:3px;color:var(--gold-dim);margin-bottom:4px">PROCHAINE SESSION AUTORISÉE</div>
+        <div style="font-family:'Cinzel',serif;font-size:17px;color:var(--white)" id="nextSessionLabel">—</div>
+        <div class="mono" style="font-size:12px;color:var(--gold)" id="nextSessionCountdown">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEAR & GREED (full) -->
+  <div style="margin-bottom:56px">
+    <div class="sec-hdr" style="margin-bottom:24px"><span class="sec-num">03</span><h3 class="sec-title" style="font-size:20px">Fear & Greed Index</h3><div class="sec-line"></div></div>
+    <div class="g2">
+      <div style="background:var(--panel);border:1px solid var(--border);padding:36px;text-align:center;">
+        <div class="mono" style="font-size:11px;letter-spacing:4px;color:var(--text-dim);margin-bottom:22px">INDEX EN DIRECT</div>
+        <div style="position:relative;width:190px;height:190px;margin:0 auto 22px;">
+          <canvas id="fgGauge" width="190" height="190"></canvas>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-top:18px">
+            <div style="font-family:'Cinzel',serif;font-size:48px;font-weight:900;line-height:1" id="fgValue">—</div>
+            <div class="mono" style="font-size:11px;letter-spacing:2px;margin-top:5px" id="fgLabel">LOADING</div>
+          </div>
+        </div>
+        <div class="mono" style="font-size:10px;color:var(--text-dim)" id="fgDate">—</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="background:var(--panel);border:1px solid var(--border);padding:22px;">
+          <div class="ctitle" style="margin-bottom:14px;font-size:10px">Lecture du Signal</div>
+          <div id="fgSignal" style="font-size:17px;line-height:1.85;color:var(--text)">Chargement...</div>
+        </div>
+        <div style="background:var(--panel);border:1px solid var(--border);padding:22px;">
+          <div class="ctitle" style="margin-bottom:12px;font-size:10px">Échelle de référence</div>
+          <div style="display:flex;flex-direction:column;gap:7px;font-family:'Space Mono',monospace;font-size:11px;">
+            <div style="display:flex;justify-content:space-between"><span style="color:#c0392b">0–24</span><span style="color:var(--text-dim)">Peur Extrême</span></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:#e67e22">25–44</span><span style="color:var(--text-dim)">Peur</span></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:#f1c40f">45–55</span><span style="color:var(--text-dim)">Neutre</span></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:#27ae60">56–74</span><span style="color:var(--text-dim)">Avidité</span></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:#c9a84c">75–100</span><span style="color:var(--text-dim)">Avidité Extrême</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWS MACRO -->
+  <div>
+    <div class="sec-hdr" style="margin-bottom:24px"><span class="sec-num">04</span><h3 class="sec-title" style="font-size:20px">News & Calendrier Macro</h3><div class="sec-line"></div></div>
+    <p style="color:var(--text-dim);font-style:italic;margin-bottom:24px;font-size:17px">Événements US 3 étoiles — savoir quand NE PAS trader.</p>
+    <div style="background:var(--panel);border:1px solid var(--border);overflow:hidden;">
+      <div style="padding:14px 18px;border-bottom:1px solid var(--border);background:rgba(201,168,76,.025);display:flex;align-items:center;justify-content:space-between;">
+        <div style="font-family:'Cinzel',serif;font-size:15px;color:var(--gold);letter-spacing:2px;">Calendrier Économique</div>
+        <span class="mono" style="font-size:10px;padding:3px 8px;border:1px solid var(--green-border);color:var(--green);background:var(--green-bg);">● LIVE</span>
+      </div>
+      <div class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
+        {"colorTheme":"dark","isTransparent":true,"width":"100%","height":"520","locale":"fr","importanceFilter":"1","countryFilter":"us"}
+        </script>
+      </div>
+    </div>
+  </div>
+
+</div>
+<footer class="site-footer"><div class="ft-torii">⛩️</div><div class="ft-title">THE TRADER'S TEMPLE · V2</div></footer>
+</div>
+
+<!-- ============================================================
+     PAGE : CALENDRIER
+     ============================================================ -->
+<div class="page" id="page-calendrier">
+<div class="wrap">
+  <div class="sec-hdr"><span class="sec-num">—</span><h2 class="sec-title">📅 Vue Calendrier</h2><div class="sec-line"></div></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:0">
+    <div class="cal-view-toggle">
+      <button class="cal-view-btn active" id="calViewMois" onclick="setCalView('mois',this)">📅 Mois</button>
+      <button class="cal-view-btn" id="calViewSemaine" onclick="setCalView('semaine',this)">🗓️ Semaine</button>
+    </div>
+    <div class="cal-nav" style="margin-bottom:0">
+      <button class="cal-arrow" onclick="calPrev()">←</button>
+      <div class="cal-month-title" id="calTitle">—</div>
+      <button class="cal-arrow" onclick="calNext()">→</button>
+    </div>
+  </div>
+  <div style="height:16px"></div>
+  <!-- MONTH VIEW -->
+  <div id="calMonthView">
+    <div style="background:var(--panel);border:1px solid var(--border);overflow:hidden;">
+      <div class="cal-grid" id="calDows"></div>
+      <div class="cal-grid" id="calDays"></div>
+    </div>
+    <div class="cal-legend">
+      <div class="cal-leg-item"><div class="cal-leg-dot" style="background:var(--green)"></div>Trade gagnant</div>
+      <div class="cal-leg-item"><div class="cal-leg-dot" style="background:var(--red)"></div>Trade perdant</div>
+      <div class="cal-leg-item"><div class="cal-leg-dot" style="background:var(--text-dim)"></div>Breakeven</div>
+    </div>
+  </div>
+  <!-- WEEK VIEW -->
+  <div id="calWeekView" style="display:none">
+    <div id="weekGrid"></div>
+    <div class="cal-legend" style="margin-top:12px">
+      <div class="cal-leg-item"><div class="cal-leg-dot" style="background:var(--green)"></div>Win</div>
+      <div class="cal-leg-item"><div class="cal-leg-dot" style="background:var(--red)"></div>SL</div>
+      <div class="cal-leg-item"><div class="cal-leg-dot" style="background:var(--text-dim)"></div>BE</div>
+    </div>
+  </div>
+  <div style="margin-top:24px;background:var(--panel);border:1px solid var(--border);padding:22px;" id="calDaySummary">
+    <div class="ctitle" style="margin-bottom:14px" id="calDaySummaryTitle">Sélectionne un jour</div>
+    <div id="calDaySummaryContent" style="color:var(--text-dim);font-style:italic">Clique sur un jour pour voir les trades.</div>
+  </div>
+</div>
+<footer class="site-footer"><div class="ft-torii">⛩️</div><div class="ft-title">THE TRADER'S TEMPLE · V2</div></footer>
+</div>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()">
+  <div id="lightboxNav" style="display:flex;align-items:center;gap:16px;margin-top:14px" onclick="event.stopPropagation()"></div>
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<!-- ============================================================
+     PAGE : OBJECTIFS & GOALS
+     ============================================================ -->
+<div class="page" id="page-goals">
+<div class="wrap">
+  <div class="sec-hdr"><span class="sec-num">—</span><h2 class="sec-title">🎯 Objectifs & Goals</h2><div class="sec-line"></div></div>
+  <p style="color:var(--text-dim);font-style:italic;margin-bottom:32px;font-size:17px">Fixe tes targets, suis ta progression. La discipline se mesure.</p>
+
+  <div class="g2" style="margin-bottom:24px">
+    <div class="goal-card">
+      <div class="goal-title">Winrate Cible</div>
+      <div class="goal-desc">Pourcentage de trades gagnants visé</div>
+      <div class="goal-input-row">
+        <span class="mono" style="font-size:11px;color:var(--text-dim)">Objectif :</span>
+        <input type="number" class="finput" id="goalWR" style="width:80px" value="60" min="1" max="100" oninput="saveGoals();renderGoals()">
+        <span class="mono" style="font-size:11px;color:var(--text-dim)">%</span>
+      </div>
+      <div class="goal-current" id="goalWRCurrent" style="color:var(--gold)">—</div>
+      <div class="goal-target" id="goalWRTarget">Objectif : 60%</div>
+      <div class="goal-bar-wrap" style="margin-top:12px"><div class="goal-bar" id="goalWRBar" style="background:var(--gold)"></div></div>
+      <div class="goal-pct" id="goalWRPct">—</div>
+    </div>
+    <div class="goal-card">
+      <div class="goal-title">R Mensuel Visé</div>
+      <div class="goal-desc">Gain en R à atteindre ce mois</div>
+      <div class="goal-input-row">
+        <span class="mono" style="font-size:11px;color:var(--text-dim)">Objectif :</span>
+        <input type="number" class="finput" id="goalR" style="width:80px" value="10" min="1" oninput="saveGoals();renderGoals()">
+        <span class="mono" style="font-size:11px;color:var(--text-dim)">R</span>
+      </div>
+      <div class="goal-current" id="goalRCurrent" style="color:var(--gold)">—</div>
+      <div class="goal-target" id="goalRTarget">Objectif : 10R</div>
+      <div class="goal-bar-wrap" style="margin-top:12px"><div class="goal-bar" id="goalRBar" style="background:var(--gold)"></div></div>
+      <div class="goal-pct" id="goalRPct">—</div>
+    </div>
+    <div class="goal-card">
+      <div class="goal-title">Capital Objectif (€)</div>
+      <div class="goal-desc">Capital cible à atteindre</div>
+      <div class="goal-input-row">
+        <span class="mono" style="font-size:11px;color:var(--text-dim)">Objectif :</span>
+        <input type="number" class="finput" id="goalCapital" style="width:100px" value="6000" step="100" oninput="saveGoals();renderGoals()">
+        <span class="mono" style="font-size:11px;color:var(--text-dim)">€</span>
+      </div>
+      <div class="goal-current" id="goalCapCurrent" style="color:var(--gold)">—</div>
+      <div class="goal-target" id="goalCapTarget">Objectif : 6000€</div>
+      <div class="goal-bar-wrap" style="margin-top:12px"><div class="goal-bar" id="goalCapBar" style="background:var(--gold)"></div></div>
+      <div class="goal-pct" id="goalCapPct">—</div>
+    </div>
+    <div class="goal-card">
+      <div class="goal-title">Respect du Plan</div>
+      <div class="goal-desc">% de trades respectant ton plan</div>
+      <div class="goal-input-row">
+        <span class="mono" style="font-size:11px;color:var(--text-dim)">Objectif :</span>
+        <input type="number" class="finput" id="goalPlan" style="width:80px" value="90" min="1" max="100" oninput="saveGoals();renderGoals()">
+        <span class="mono" style="font-size:11px;color:var(--text-dim)">%</span>
+      </div>
+      <div class="goal-current" id="goalPlanCurrent" style="color:var(--gold)">—</div>
+      <div class="goal-target" id="goalPlanTarget">Objectif : 90%</div>
+      <div class="goal-bar-wrap" style="margin-top:12px"><div class="goal-bar" id="goalPlanBar" style="background:var(--gold)"></div></div>
+      <div class="goal-pct" id="goalPlanPct">—</div>
+    </div>
+  </div>
+
+  <!-- LEVEL SYSTEM -->
+  <div class="sec-hdr" style="margin-bottom:18px"><span class="sec-num">—</span><h3 class="sec-title" style="font-size:18px">Niveau du Trader</h3><div class="sec-line"></div></div>
+  <div class="level-strip" id="levelStrip">
+    <div class="level-item" data-level="0"><div class="level-emoji">🌱</div><div class="level-name">Initié</div><div class="level-req">0–20 trades</div></div>
+    <div class="level-item" data-level="1"><div class="level-emoji">🗡️</div><div class="level-name">Apprenti</div><div class="level-req">21–50 trades</div></div>
+    <div class="level-item" data-level="2"><div class="level-emoji">⚔️</div><div class="level-name">Guerrier</div><div class="level-req">51–100 trades</div></div>
+    <div class="level-item" data-level="3"><div class="level-emoji">🏹</div><div class="level-name">Chasseur</div><div class="level-req">101–200 trades</div></div>
+    <div class="level-item" data-level="4"><div class="level-emoji">🔱</div><div class="level-name">Maître</div><div class="level-req">201–500 trades</div></div>
+    <div class="level-item" data-level="5"><div class="level-emoji">🏯</div><div class="level-name">Sensei</div><div class="level-req">500+ trades</div></div>
+  </div>
+  <div style="text-align:center;margin-top:16px;font-family:'Space Mono',monospace;font-size:11px;color:var(--text-dim)" id="levelDesc">—</div>
+</div>
+<footer class="site-footer"><div class="ft-torii">⛩️</div><div class="ft-title">THE TRADER'S TEMPLE · V2</div></footer>
+</div>
+
+<!-- ============================================================
+     PAGE : SANCTUAIRE
+     ============================================================ -->
+<div class="page sanctuaire-page" id="page-sanctuaire">
+<div class="wrap-sm">
+
+  <!-- PORTAIL -->
+  <div class="sanc-portal">
+    <div class="sanc-torii">⛩️</div>
+    <h2 class="sanc-title">Le Sanctuaire</h2>
+    <p class="sanc-verse">Tu as pris un SL. Tu as fait une erreur. Tu es humain.<br>Pose les armes ici. Reprends le contrôle.</p>
+  </div>
+
+  <!-- SONS D'AMBIANCE -->
+  <div style="margin-bottom:40px" class="reveal">
+    <div class="ctitle" style="margin-bottom:6px;text-align:center">🎵 Ambiance Sonore</div>
+    <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--text-dim);text-align:center;margin-bottom:20px;letter-spacing:2px">CHOISIS TON ATMOSPHÈRE</div>
+
+    <!-- Track list -->
+    <div id="ytTrackList" style="display:flex;flex-direction:column;gap:6px">
+      <div class="yt-track" id="ytrack-0" onclick="switchYT(0)">
+        <div class="yt-track-icon">🌿</div>
+        <div class="yt-track-info"><div class="yt-track-name">Nature 1</div><div class="yt-track-bar"><div class="yt-track-fill" id="yfill-0"></div></div></div>
+        <div class="yt-track-btn" id="ybtn-0">▶</div>
+      </div>
+      <div class="yt-track" id="ytrack-1" onclick="switchYT(1)">
+        <div class="yt-track-icon">🌊</div>
+        <div class="yt-track-info"><div class="yt-track-name">Nature 2</div><div class="yt-track-bar"><div class="yt-track-fill" id="yfill-1"></div></div></div>
+        <div class="yt-track-btn" id="ybtn-1">▶</div>
+      </div>
+      <div class="yt-track" id="ytrack-2" onclick="switchYT(2)">
+        <div class="yt-track-icon">⛩️</div>
+        <div class="yt-track-info"><div class="yt-track-name">Temple</div><div class="yt-track-bar"><div class="yt-track-fill" id="yfill-2"></div></div></div>
+        <div class="yt-track-btn" id="ybtn-2">▶</div>
+      </div>
+      <div class="yt-track" id="ytrack-3" onclick="switchYT(3)">
+        <div class="yt-track-icon">🌙</div>
+        <div class="yt-track-info"><div class="yt-track-name">Nuit</div><div class="yt-track-bar"><div class="yt-track-fill" id="yfill-3"></div></div></div>
+        <div class="yt-track-btn" id="ybtn-3">▶</div>
+      </div>
+    </div>
+
+    <!-- YT IFrame API target — invisible -->
+    <div id="ytPlayer" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden"></div>
+  </div>
+
+  <!-- ÉTAPE 1 : RESSENTI -->
+  <div style="margin-bottom:40px" class="reveal">
+    <div class="ctitle" style="margin-bottom:6px;text-align:center">① Qu'est-ce qui s'est passé ?</div>
+    <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--text-dim);text-align:center;margin-bottom:20px;letter-spacing:2px">NOMME CE QUE TU RESSENS</div>
+    <div class="mood-grid">
+      <div class="mood-btn" onclick="selectMood(this,'sl')"><div class="mood-emoji">💸</div><div class="mood-label">SL / Perte</div></div>
+      <div class="mood-btn" onclick="selectMood(this,'frustrated')"><div class="mood-emoji">😤</div><div class="mood-label">Frustré</div></div>
+      <div class="mood-btn" onclick="selectMood(this,'angry')"><div class="mood-emoji">😡</div><div class="mood-label">En colère</div></div>
+      <div class="mood-btn" onclick="selectMood(this,'sad')"><div class="mood-emoji">😔</div><div class="mood-label">Découragé</div></div>
+      <div class="mood-btn" onclick="selectMood(this,'fomo')"><div class="mood-emoji">😰</div><div class="mood-label">FOMO</div></div>
+      <div class="mood-btn" onclick="selectMood(this,'calm')"><div class="mood-emoji">😌</div><div class="mood-label">Calme déjà</div></div>
+    </div>
+    <div class="mood-response" id="moodResponse">
+      <div class="mood-card">
+        <div class="mood-card-title" id="moodCardTitle"></div>
+        <div class="mood-card-text" id="moodCardText"></div>
+        <div class="mood-card-actions" id="moodCardActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 2 : AUDIT DE L'ERREUR -->
+  <div style="margin-bottom:40px" class="reveal">
+    <div class="ctitle" style="margin-bottom:6px;text-align:center">② Identifie l'erreur</div>
+    <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--text-dim);text-align:center;margin-bottom:20px;letter-spacing:2px">SANS JUGEMENT — JUSTE LES FAITS</div>
+    <div class="error-audit">
+      <div class="audit-grid" id="auditGrid">
+        <div class="audit-chip" onclick="selectError(this,'fomo')">😤 FOMO</div>
+        <div class="audit-chip" onclick="selectError(this,'revenge')">🔄 Revenge trade</div>
+        <div class="audit-chip" onclick="selectError(this,'hors_zone')">🗺️ Hors zone/POI</div>
+        <div class="audit-chip" onclick="selectError(this,'hors_session')">🕐 Hors session</div>
+        <div class="audit-chip" onclick="selectError(this,'no_confirm')">❓ Pas de confirmation</div>
+        <div class="audit-chip" onclick="selectError(this,'mauvais_biais')">🔀 Mauvais biais</div>
+        <div class="audit-chip" onclick="selectError(this,'over_risk')">🎲 Trop risqué</div>
+        <div class="audit-chip" onclick="selectError(this,'impatient')">⏱️ Impatience</div>
+        <div class="audit-chip" onclick="selectError(this,'greedy')">💰 Trop gourmand</div>
+        <div class="audit-chip" onclick="selectError(this,'overtrade')">🔁 Overtrade</div>
+        <div class="audit-chip" onclick="selectError(this,'no_sl')">🚫 SL mal placé</div>
+        <div class="audit-chip" onclick="selectError(this,'emotions')">🌊 État émotionnel</div>
+      </div>
+      <div class="audit-response" id="auditResponse"></div>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 3 : RESPIRATION -->
+  <div style="margin-bottom:40px;text-align:center" class="reveal">
+    <div class="ctitle" style="margin-bottom:6px;text-align:center">③ Reprends le contrôle</div>
+    <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--text-dim);text-align:center;margin-bottom:24px;letter-spacing:2px">RESPIRATION 4 — 7 — 4</div>
+    <div class="breath-ring" id="breathRing" onclick="startBreath()">
+      <div>
+        <div class="breath-label" id="breathLabel">APPUIE<br>POUR<br>COMMENCER</div>
+        <div class="breath-count" id="breathCount"></div>
+      </div>
+    </div>
+    <div class="breath-instruction" id="breathInstruction">Inspire 4s · Retiens 7s · Expire 4s</div>
+    <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--text-dim);margin-top:10px">Cycles : <span id="breathCycles" style="color:var(--gold)">0</span> · Recommandé : 3 cycles minimum</div>
+  </div>
+
+  <!-- ÉTAPE 4 : MANTRA -->
+  <div style="margin-bottom:40px" class="reveal">
+    <div class="ctitle" style="margin-bottom:6px;text-align:center">④ Un mot du Temple</div>
+    <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--text-dim);text-align:center;margin-bottom:20px;letter-spacing:2px">LAISSE CES MOTS T'ANCRER</div>
+    <div class="mantra-rotator">
+      <div class="mantra-current" id="mantraCurrent"></div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">
+        <button class="mantra-nav-btn" onclick="prevMantra()">←</button>
+        <button class="mantra-nav-btn" onclick="nextMantra()">→</button>
+        <button class="mantra-nav-btn" onclick="shuffleMantra()">🔀</button>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--text-dim);margin-top:12px" id="mantraCounter"></div>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 5 : JOURNAL -->
+  <div style="margin-bottom:40px" class="reveal">
+    <div class="ctitle" style="margin-bottom:6px;text-align:center">⑤ Écris ce que tu gardes</div>
+    <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--text-dim);text-align:center;margin-bottom:20px;letter-spacing:2px">QU'EST-CE QUE CE TRADE T'APPREND ?</div>
+    <div class="journal-sanc">
+      <textarea id="sancJournal" placeholder="Qu'est-ce qui s'est passé exactement ? Quelle était l'erreur ? Qu'est-ce que je retiens pour la prochaine fois ?&#10;&#10;Pas de jugement. Juste la vérité."></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+        <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--text-dim)" id="sancSaveStatus">Sauvegarde auto</div>
+        <button class="btn" onclick="clearSancJournal()">Effacer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RÉSOLUTION -->
+  <div class="resolve-card" id="resolveCard">
+    <div class="resolve-icon">🏯</div>
+    <div class="resolve-title">TU ES PRÊT</div>
+    <div class="resolve-sub">Tu as identifié l'erreur. Tu as respiré. Tu as écrit.<br>Le marché sera encore là demain. Toi aussi.</div>
+    <div style="margin-top:18px">
+      <button class="btn green" onclick="gotoPage('journal')">📋 Retour au Journal</button>
+    </div>
+  </div>
+
+</div>
+<footer class="site-footer"><div class="ft-torii">⛩️</div><div class="ft-title">THE TRADER'S TEMPLE · V2</div></footer>
+</div>
+
+<!-- ============================================================
+     PAGE : RECHERCHE
+     ============================================================ -->
+<div class="page" id="page-search">
+<div class="wrap">
+  <div class="sec-hdr"><span class="sec-num">—</span><h2 class="sec-title">🔍 Recherche de Trades</h2><div class="sec-line"></div></div>
+  <p style="color:var(--text-dim);font-style:italic;margin-bottom:24px;font-size:16px">Retrouve n'importe quel trade par date, actif, setup, résultat, ou mot-clé.</p>
+  <div class="search-bar">
+    <input class="search-input" id="searchQuery" placeholder="Recherche libre (date, leçon, note...)" oninput="runSearch()">
+    <select class="search-select" id="searchAsset" onchange="runSearch()">
+      <option value="">Tous les actifs</option>
+      <option value="BTC/USD">BTC/USD</option>
+      <option value="XAU/USD">XAU/USD</option>
+    </select>
+    <select class="search-select" id="searchSetup" onchange="runSearch()">
+      <option value="">Tous les setups</option>
+      <option value="A++">A++</option>
+      <option value="A+">A+</option>
+      <option value="A">A</option>
+      <option value="A-">A-</option>
+      <option value="Scalp">Scalp</option>
+    </select>
+    <select class="search-select" id="searchResult" onchange="runSearch()">
+      <option value="">Tous résultats</option>
+      <option value="win">Wins</option>
+      <option value="SL">SL</option>
+      <option value="BE">BE</option>
+    </select>
+    <select class="search-select" id="searchSession" onchange="runSearch()">
+      <option value="">Toutes sessions</option>
+      <option value="LDN.KZ">LDN.KZ</option>
+      <option value="NY.AM">NY.AM</option>
+      <option value="NY.PM">NY.PM</option>
+      <option value="Asian.KZ">Asian.KZ</option>
+    </select>
+  </div>
+  <div class="search-results-count" id="searchCount">— trades</div>
+  <div id="searchResults"></div>
+</div>
+<footer class="site-footer"><div class="ft-torii">⛩️</div><div class="ft-title">THE TRADER'S TEMPLE · V2</div></footer>
+</div>
+
+
+<!-- ============================================================
+     PAGE : ANALYSE
+     ============================================================ -->
+<div class="page" id="page-analyse">
+<div class="wrap">
+  <div class="sec-hdr"><span class="sec-num">—</span><h2 class="sec-title">🧠 Analyse & Intelligence</h2><div class="sec-line"></div></div>
+
+  <!-- SCORE MOYEN -->
+  <div style="margin-bottom:48px">
+    <div class="sec-hdr" style="margin-bottom:20px"><span class="sec-num">01</span><h3 class="sec-title" style="font-size:18px">Score de Qualité</h3><div class="sec-line"></div></div>
+    <p style="color:var(--text-dim);font-style:italic;margin-bottom:22px;font-size:16px">Chaque trade est noté /10 automatiquement : setup (3pts), zone POI (2pts), session autorisée (2pts), plan respecté (2pts), confirmation (1pt).</p>
+    <div class="g4" style="margin-bottom:20px">
+      <div class="card" style="text-align:center;padding:28px 16px">
+        <div style="font-family:'Cinzel',serif;font-size:42px;color:var(--gold);margin-bottom:4px" id="avgScoreVal">—</div>
+        <div class="mono" style="font-size:10px;letter-spacing:2px;color:var(--text-dim)">SCORE MOYEN</div>
+      </div>
+      <div class="card" style="text-align:center;padding:28px 16px">
+        <div style="font-family:'Cinzel',serif;font-size:42px;color:var(--green);margin-bottom:4px" id="topScoreVal">—</div>
+        <div class="mono" style="font-size:10px;letter-spacing:2px;color:var(--text-dim)">MEILLEUR SCORE</div>
+      </div>
+      <div class="card" style="text-align:center;padding:28px 16px">
+        <div style="font-family:'Cinzel',serif;font-size:42px;color:var(--red);margin-bottom:4px" id="lowScoreVal">—</div>
+        <div class="mono" style="font-size:10px;letter-spacing:2px;color:var(--text-dim)">SCORE LE PLUS BAS</div>
+      </div>
+      <div class="card" style="text-align:center;padding:28px 16px">
+        <div style="font-family:'Cinzel',serif;font-size:42px;color:var(--gold);margin-bottom:4px" id="highScoreWR">—</div>
+        <div class="mono" style="font-size:10px;letter-spacing:2px;color:var(--text-dim)">WR TRADES ≥7/10</div>
+      </div>
+    </div>
+    <div class="form-chart-wrap">
+      <div class="chart-title" style="margin-bottom:14px">Distribution des scores</div>
+      <canvas id="cScoreDist" height="80"></canvas>
+      <div style="margin-top:24px;border-top:1px solid var(--border);padding-top:20px">
+        <div class="ctitle" style="margin-bottom:14px;font-size:10px">Barème de notation /10</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0">
+          <div style="padding-right:32px">
+            <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--gold-dim);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--border)">SETUP — max 3 pts</div>
+            <div class="kv" style="font-size:12px"><span>A++</span><span class="mono" style="color:var(--green)">3.0 pts</span></div>
+            <div class="kv" style="font-size:12px"><span>A+</span><span class="mono" style="color:var(--green)">2.5 pts</span></div>
+            <div class="kv" style="font-size:12px"><span>A</span><span class="mono" style="color:var(--gold)">1.5 pts</span></div>
+            <div class="kv" style="font-size:12px"><span>Scalp</span><span class="mono" style="color:var(--gold)">1.0 pt</span></div>
+            <div class="kv" style="font-size:12px;border-bottom:none"><span>A-</span><span class="mono" style="color:var(--red)">0 pt</span></div>
+          </div>
+          <div style="padding-left:32px;border-left:1px solid var(--border)">
+            <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--gold-dim);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--border)">AUTRES CRITÈRES</div>
+            <div class="kv" style="font-size:12px"><span>2 zones POI</span><span class="mono" style="color:var(--green)">+2 pts</span></div>
+            <div class="kv" style="font-size:12px"><span>1 zone POI</span><span class="mono" style="color:var(--gold)">+1 pt</span></div>
+            <div class="kv" style="font-size:12px"><span>Session autorisée</span><span class="mono" style="color:var(--green)">+2 pts</span></div>
+            <div class="kv" style="font-size:12px"><span>Plan respecté</span><span class="mono" style="color:var(--green)">+2 pts</span></div>
+            <div class="kv" style="font-size:12px;border-bottom:none"><span>Par erreur commise</span><span class="mono" style="color:var(--red)">-0.5 pt</span></div>
+          </div>
+        </div>
+        <div style="margin-top:14px;padding:12px 16px;border:1px solid var(--gold-dim);background:var(--gold-faint);font-family:'Space Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:1px">
+          🏆 SCORE MAX THÉORIQUE : A++ (3) + 2 POI (2) + Session (2) + Plan (2) = <strong>9/10</strong> sans erreur
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DÉTECTEUR DE PATTERNS -->
+  <div style="margin-bottom:48px">
+    <div class="sec-hdr" style="margin-bottom:20px"><span class="sec-num">02</span><h3 class="sec-title" style="font-size:18px">Détecteur de Patterns</h3><div class="sec-line"></div></div>
+    <p style="color:var(--text-dim);font-style:italic;margin-bottom:22px;font-size:16px">Le temple analyse tes données et détecte tes forces, faiblesses et habitudes cachées.</p>
+    <div id="patternsList"><div class="empty-st"><div class="empty-icon">🔍</div>Ajoute des trades pour voir tes patterns.</div></div>
+  </div>
+
+
+  <!-- COURBE D'ÉQUITÉ -->
+  <div style="margin-bottom:48px;margin-top:48px">
+    <div class="sec-hdr" style="margin-bottom:20px"><span class="sec-num">04</span><h3 class="sec-title" style="font-size:18px">Courbe d'Équité</h3><div class="sec-line"></div></div>
+    <p style="color:var(--text-dim);font-style:italic;margin-bottom:22px;font-size:16px">Visualise l'évolution de ton capital trade après trade — identifie les drawdowns et les séries gagnantes.</p>
+    <div class="form-chart-wrap">
+      <canvas id="cEquityCurve" height="100"></canvas>
+    </div>
+    <div id="equityInsight" style="margin-top:14px;padding:14px 18px;border:1px solid var(--border);background:var(--panel);font-size:15px;color:var(--text-dim);font-style:italic"></div>
+  </div>
+
+  <!-- SCORE DE FORME RÉCENT -->
+  <div style="margin-bottom:48px">
+    <div class="sec-hdr" style="margin-bottom:20px"><span class="sec-num">05</span><h3 class="sec-title" style="font-size:18px">Score de Forme Récent</h3><div class="sec-line"></div></div>
+    <p style="color:var(--text-dim);font-style:italic;margin-bottom:22px;font-size:16px">Tes 10 derniers trades — ton niveau de forme actuel en un coup d'œil.</p>
+    <div id="formeRecentWrap" style="margin-bottom:20px"></div>
+    <div class="form-chart-wrap">
+      <canvas id="cFormeRecent" height="80"></canvas>
+    </div>
+  </div>
+
+  <!-- STATS PAR JOUR DE LA SEMAINE -->
+  <div style="margin-bottom:48px">
+    <div class="sec-hdr" style="margin-bottom:20px"><span class="sec-num">06</span><h3 class="sec-title" style="font-size:18px">Stats par Jour de la Semaine</h3><div class="sec-line"></div></div>
+    <p style="color:var(--text-dim);font-style:italic;margin-bottom:22px;font-size:16px">Certains jours tu performes mieux — le Temple te dit lesquels.</p>
+    <div id="dayStatsGrid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px"></div>
+    <div class="form-chart-wrap">
+      <canvas id="cDayStats" height="80"></canvas>
+    </div>
+  </div>
+
+  <!-- STATS PAR SESSION -->
+  <div style="margin-bottom:48px">
+    <div class="sec-hdr" style="margin-bottom:20px"><span class="sec-num">07</span><h3 class="sec-title" style="font-size:18px">Stats par Session</h3><div class="sec-line"></div></div>
+    <p style="color:var(--text-dim);font-style:italic;margin-bottom:22px;font-size:16px">Ta performance selon la session de trading — trouve ta fenêtre optimale.</p>
+    <div id="sessionStatsGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px"></div>
+    <div class="form-chart-wrap">
+      <canvas id="cSessionStats" height="80"></canvas>
+    </div>
+  </div>
+
+  <!-- COURBE DE FORME -->
+  <div>
+    <div class="sec-hdr" style="margin-bottom:20px"><span class="sec-num">03</span><h3 class="sec-title" style="font-size:18px">Courbe de Forme</h3><div class="sec-line"></div></div>
+    <p style="color:var(--text-dim);font-style:italic;margin-bottom:22px;font-size:16px">Score de performance hebdomadaire — identifie tes périodes de grâce et tes creux.</p>
+    <div class="form-chart-wrap">
+      <canvas id="cFormeCurve" height="100"></canvas>
+    </div>
+    <div id="formeInsight" style="margin-top:14px;padding:14px 18px;border:1px solid var(--border);background:var(--panel);font-size:15px;color:var(--text-dim);font-style:italic"></div>
+  </div>
+
+</div>
+<footer class="site-footer"><div class="ft-torii">⛩️</div><div class="ft-title">THE TRADER'S TEMPLE · V2</div></footer>
+</div>
+
+<!-- ============================================================
+     MODAL DÉTAIL TRADE
+     ============================================================ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Détail du Trade</div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer">
+      <button class="btn red" onclick="closeModalDirect()">Fermer</button>
+      <button class="btn" id="modalSaveBtn" onclick="saveModal()">💾 Sauvegarder</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MODAL ÉDITION TRADE
+     ============================================================ -->
+<div class="modal-overlay" id="editModalOverlay" onclick="closeEditModal(event)">
+  <div class="modal" id="editModalBox">
+    <div class="modal-header">
+      <div class="modal-title">✏️ Modifier le Trade</div>
+      <button class="modal-close" onclick="closeEditModalDirect()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid" id="editFormGrid">
+        <div class="fg"><label class="flbl">Jour</label><input type="date" class="finput" id="eFDate"></div>
+        <div class="fg"><label class="flbl">Actif</label><select class="fsel" id="eFAsset"><option>BTC/USD</option><option>XAU/USD</option></select></div>
+        <div class="fg"><label class="flbl">Session</label><select class="fsel" id="eFSession"><option>Asian.KZ</option><option>LDN.KZ</option><option>NY.AM</option><option>NY.PM</option></select></div>
+        <div class="fg"><label class="flbl">Setup</label><select class="fsel" id="eFSetup"><option>A-</option><option>A</option><option>A+</option><option>A++</option><option>Scalp</option></select></div>
+        <div class="fg"><label class="flbl">Zone / POI 1</label><select class="fsel" id="eFPoi1"><option value="">— aucune —</option><option>H4 OB</option><option>H4 IMB</option><option>M15 OB</option><option>M15 IMB</option></select></div>
+        <div class="fg"><label class="flbl">Zone / POI 2</label><select class="fsel" id="eFPoi2"><option value="">— aucune —</option><option>H4 OB</option><option>H4 IMB</option><option>M15 OB</option><option>M15 IMB</option></select></div>
+        <div class="fg"><label class="flbl">Direction</label><select class="fsel" id="eFDir"><option>LONG</option><option>SHORT</option></select></div>
+        <div class="fg"><label class="flbl">TP atteint</label><select class="fsel" id="eFResult" onchange="syncEditResultGain()"><option>TP1</option><option>TP2</option><option>TP3</option><option>SL</option><option>BE</option></select></div>
+        <div class="fg"><label class="flbl">Risque (R)</label><input type="number" class="finput" id="eFRisk" step="0.25"></div>
+        <div class="fg"><label class="flbl">Gain/Perte (R)</label><input type="number" class="finput" id="eFGain" step="0.1" oninput="syncEditGainResult()"></div>
+        <div class="fg"><label class="flbl">RR Visé</label><input type="number" class="finput" id="eFRR" step="0.5"></div>
+        <div class="fg"><label class="flbl">Capital après (€)</label><input type="number" class="finput" id="eFCapital" step="0.01"></div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:center;margin-top:14px;flex-wrap:wrap">
+        <div class="flbl">Respect du plan :</div>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:16px"><input type="radio" name="eFPlan" value="OUI" style="accent-color:var(--green)"> <span style="color:var(--green)">✅ OUI</span></label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:16px"><input type="radio" name="eFPlan" value="NON" style="accent-color:var(--red)"> <span style="color:var(--red)">❌ NON</span></label>
+      </div>
+      <div style="margin-top:14px">
+        <div class="flbl" style="margin-bottom:7px">Erreurs :</div>
+        <div class="err-grid" id="editErrChips">
+          <div class="err-chip" onclick="toggleEditErr(this,'FOMO')">FOMO</div>
+          <div class="err-chip" onclick="toggleEditErr(this,'Revenge trade')">Revenge trade</div>
+          <div class="err-chip" onclick="toggleEditErr(this,'Hors zone')">Hors zone</div>
+          <div class="err-chip" onclick="toggleEditErr(this,'Hors session')">Hors session</div>
+          <div class="err-chip" onclick="toggleEditErr(this,'Mauvaise structure')">Mauvaise structure</div>
+          <div class="err-chip" onclick="toggleEditErr(this,'Pas de confirmation M1')">Pas de confirmation M1</div>
+          <div class="err-chip" onclick="toggleEditErr(this,'Trop impatient')">Trop impatient</div>
+          <div class="err-chip" onclick="toggleEditErr(this,'Trop gourmand')">Trop gourmand</div>
+          <div class="err-chip" onclick="toggleEditErr(this,'Risque trop élevé')">Risque trop élevé</div>
+          <div class="err-chip" onclick="toggleEditErr(this,'Overtrade')">Overtrade</div>
+          <div class="err-chip" onclick="toggleEditErr(this,'Direction mauvaise')">Direction mauvaise</div>
+          <div class="err-chip" onclick="toggleEditErr(this,'Trade émotionnel')">Trade émotionnel</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn red" onclick="closeEditModalDirect()">Annuler</button>
+      <button class="btn green" onclick="saveEditTrade()">💾 Sauvegarder</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE : COMPTES
+     ============================================================ -->
+<div class="page" id="page-accounts">
+  <div style="max-width:780px;margin:0 auto;padding:32px 20px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:32px">
+      <h2 style="font-family:'Cinzel',serif;font-size:22px;color:var(--gold);letter-spacing:3px">⚙️ MES COMPTES</h2>
+      <button onclick="openAccountModal()" style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;padding:10px 18px;background:var(--gold);color:#0d0d0f;border:none;cursor:pointer;font-weight:700">＋ NOUVEAU COMPTE</button>
+    </div>
+    <div id="accountsPageList"></div>
+  </div>
+</div>
+
+<!-- ACCOUNT MODAL -->
+<div id="accountModal">
+  <div class="acc-modal-box">
+    <div class="acc-modal-title" id="accModalTitle">Nouveau compte</div>
+    <div class="acc-modal-field">
+      <label class="acc-modal-label">Nom du compte</label>
+      <input class="acc-modal-input" id="accModalName" type="text" placeholder="Ex: Compte Réel FTMO">
+    </div>
+    <div class="acc-modal-field">
+      <label class="acc-modal-label">Type</label>
+      <select class="acc-modal-select" id="accModalType">
+        <option value="real">💰 Réel</option>
+        <option value="demo">🎯 Démo</option>
+        <option value="prop">🏆 Prop Firm</option>
+        <option value="paper">📄 Paper Trading</option>
+      </select>
+    </div>
+    <div class="acc-modal-field">
+      <label class="acc-modal-label">Capital initial (€)</label>
+      <input class="acc-modal-input" id="accModalCapital" type="number" placeholder="5000">
+    </div>
+    <div class="acc-modal-btns">
+      <button class="acc-modal-cancel" onclick="closeAccountModal()">Annuler</button>
+      <button class="acc-modal-save" onclick="saveAccountModal()">SAUVEGARDER</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PARTICLES (hero only)
+     ============================================================ -->
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+
+  <script src="js/score.js?v=1772932877"></script>
+  
+  <!-- Journal & trades -->
+  <script src="js/journal.js?v=1772932877"></script>
+  <script src="js/modal.js?v=1772932877"></script>
+  <script src="js/edit.js?v=1772932877"></script>
+  
+  <!-- UI features -->
+  <script src="js/session.js?v=1772932877"></script>
+  <script src="js/feargreed.js?v=1772932877"></script>
+  <script src="js/calculateur.js?v=1772932877"></script>
+  <script src="js/review.js?v=1772932877"></script>
+  <script src="js/export.js?v=1772932877"></script>
+  <script src="js/pdf.js?v=1772932877"></script>
+  <script src="js/navigation.js?v=1772932877"></script>
+  <script src="js/calendrier.js?v=1772932877"></script>
+  <script src="js/goals.js?v=1772932877"></script>
+  <script src="js/sanctuaire.js?v=1772932877"></script>
+  <script src="js/plan.js?v=1772932877"></script>
+  <script src="js/hero.js?v=1772932877"></script>
+  <script src="js/notes.js?v=1772932877"></script>
+  <script src="js/stats.js?v=1772932877"></script>
+  <script src="js/youtube.js?v=1772932877"></script>
+  <script src="js/matinale.js?v=1772932877"></script>
+  
+  <!-- App init & nav — LAST -->
+  <script src="js/dropdowns.js?v=1772932877"></script>
+  <script src="js/app.js?v=1772932877"></script>
+  <script src="js/accounts.js?v=1772932877"></script>
+  
+  <!-- Auth module -->
+  <script src="js/auth.js?v=1772932877"></script>
+
+</body>
+</html>

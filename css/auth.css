@@ -1,0 +1,221 @@
+/* ============================================================
+   AUTH STYLES — Login modal + User menu + Demo banner
+   ============================================================ */
+
+/* ── User menu in nav ─────────────────────────────────────── */
+#userMenuWrap { display: flex; align-items: center; }
+
+.auth-login-btn {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  padding: 7px 14px;
+  border: 1px solid rgba(212,168,67,.3);
+  color: #f0c96a; background: rgba(212,168,67,.09);
+  cursor: pointer; transition: all .2s;
+}
+.auth-login-btn:hover { background: rgba(212,168,67,.15); border-color: #d4a843; }
+
+.auth-avatar-wrap { position: relative; }
+.auth-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid #8a6828;
+  background: rgba(212,168,67,.09);
+  cursor: pointer; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0;
+}
+.auth-initials {
+  font-family: 'Cinzel', serif; font-size: 11px;
+  color: #f0c96a; letter-spacing: 1px;
+}
+.auth-dropdown {
+  display: none; flex-direction: column;
+  position: absolute; top: calc(100% + 8px); right: 0;
+  background: rgba(8,8,12,.98);
+  border: 1px solid rgba(212,168,67,.2);
+  backdrop-filter: blur(20px);
+  min-width: 220px; z-index: 1000; padding: 4px 0;
+}
+.auth-dropdown.open { display: flex; }
+.auth-drop-name {
+  font-family: 'Cinzel', serif; font-size: 13px;
+  color: #f0ead8; letter-spacing: 1px;
+  padding: 14px 16px 3px;
+}
+.auth-drop-email {
+  font-family: 'Space Mono', monospace; font-size: 8px;
+  color: #706858; letter-spacing: 1px;
+  padding: 0 16px 12px;
+}
+.auth-drop-divider { height: 1px; background: #252530; margin: 2px 0; }
+.auth-drop-badge {
+  padding: 8px 16px;
+  font-family: 'Space Mono', monospace; font-size: 8px;
+  color: #3ddc84; letter-spacing: 1px;
+}
+.auth-drop-item {
+  width: 100%; padding: 10px 16px;
+  background: none; border: none;
+  color: #706858;
+  font-family: 'Space Mono', monospace; font-size: 9px;
+  letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer; text-align: left; transition: all .18s;
+}
+.auth-drop-item:hover { color: #f0c96a; background: rgba(212,168,67,.07); }
+
+/* ── Demo banner (bottom of page) ────────────────────────────*/
+.demo-banner {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(212,168,67,.08);
+  border-top: 1px solid rgba(212,168,67,.2);
+  padding: 10px 24px;
+  display: flex; align-items: center; gap: 10px;
+  z-index: 800; backdrop-filter: blur(10px);
+  font-family: 'Space Mono', monospace;
+  font-size: 9px; color: #8a6828; letter-spacing: 1px;
+}
+.demo-banner button {
+  background: none; border: none;
+  color: #d4a843; font-family: 'Space Mono', monospace;
+  font-size: 9px; letter-spacing: 1px;
+  cursor: pointer; text-decoration: underline; padding: 0;
+}
+.demo-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #d4a843; flex-shrink: 0; display: inline-block;
+}
+
+/* ── Login modal ──────────────────────────────────────────── */
+#loginModal {
+  position: fixed; inset: 0; z-index: 9999;
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.login-overlay {
+  position: absolute; inset: 0;
+  background: rgba(6,6,8,.85); backdrop-filter: blur(8px);
+}
+.login-card {
+  position: relative; z-index: 1;
+  background: #111115; border: 1px solid #252530;
+  padding: 40px 36px; width: 100%; max-width: 420px;
+  font-family: 'Cormorant Garamond', serif;
+}
+.login-close {
+  position: absolute; top: 12px; right: 12px;
+  background: none; border: 1px solid #252530;
+  color: #706858; width: 28px; height: 28px;
+  cursor: pointer; font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+}
+.login-header { text-align: center; margin-bottom: 22px; }
+.login-torii { font-size: 44px; display: block; margin-bottom: 10px; filter: drop-shadow(0 0 16px rgba(212,168,67,.4)); }
+.login-title {
+  font-family: 'Cinzel', serif; font-size: 17px; font-weight: 700;
+  color: #f0c96a; letter-spacing: 4px; margin-bottom: 4px;
+}
+.login-sub {
+  font-family: 'Space Mono', monospace; font-size: 8px;
+  color: #8a6828; letter-spacing: 3px;
+}
+.demo-banner-inline {
+  background: rgba(212,168,67,.07); border: 1px solid rgba(212,168,67,.2);
+  padding: 8px 14px; margin-bottom: 18px;
+  font-family: 'Space Mono', monospace; font-size: 9px;
+  color: #8a6828; letter-spacing: 1px;
+  display: flex; align-items: center; gap: 8px;
+}
+.login-tabs {
+  display: flex; border: 1px solid #252530;
+  margin-bottom: 22px; overflow: hidden;
+}
+.login-tab {
+  flex: 1; padding: 9px; background: transparent;
+  border: none; border-right: 1px solid #252530;
+  color: #706858;
+  font-family: 'Space Mono', monospace; font-size: 9px;
+  letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer; transition: all .2s;
+}
+.login-tab:last-child { border-right: none; }
+.login-tab.active { background: rgba(212,168,67,.09); color: #f0c96a; }
+
+.login-form { display: flex; flex-direction: column; gap: 14px; }
+.login-field { display: flex; flex-direction: column; gap: 6px; }
+.login-label {
+  font-family: 'Space Mono', monospace; font-size: 9px;
+  letter-spacing: 2px; color: #706858; text-transform: uppercase;
+}
+.login-input {
+  background: #17171c; border: 1px solid #252530;
+  color: #f0ead8; padding: 11px 14px;
+  font-family: 'Cormorant Garamond', serif; font-size: 16px;
+  outline: none; width: 100%;
+  transition: border-color .2s;
+}
+.login-input:focus { border-color: #8a6828; }
+.login-error {
+  font-family: 'Space Mono', monospace; font-size: 9px;
+  color: #e05252; letter-spacing: 1px;
+  padding: 8px 12px;
+  background: rgba(224,82,82,.08); border: 1px solid rgba(224,82,82,.2);
+}
+.login-success {
+  font-family: 'Space Mono', monospace; font-size: 9px;
+  color: #3ddc84; letter-spacing: 1px;
+  padding: 8px 12px;
+  background: rgba(61,220,132,.08); border: 1px solid rgba(61,220,132,.2);
+}
+.login-submit {
+  margin-top: 4px; padding: 14px;
+  background: rgba(212,168,67,.09); border: 1px solid #8a6828;
+  color: #f0c96a;
+  font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 2px;
+  cursor: pointer; transition: all .25s; width: 100%;
+}
+.login-submit:hover { background: rgba(212,168,67,.15); border-color: #d4a843; }
+.login-submit:disabled { opacity: .5; cursor: not-allowed; }
+
+.login-divider {
+  display: flex; align-items: center; gap: 12px; margin: 18px 0;
+}
+.login-div-line { flex: 1; height: 1px; background: #252530; }
+.login-divider span {
+  font-family: 'Space Mono', monospace; font-size: 9px;
+  color: #706858; letter-spacing: 2px;
+}
+.login-google {
+  width: 100%; padding: 12px;
+  background: transparent; border: 1px solid #252530;
+  color: #d0c8b8;
+  font-family: 'Space Mono', monospace; font-size: 9px;
+  letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer; display: flex; align-items: center;
+  justify-content: center; transition: all .2s;
+}
+.login-google:hover { border-color: #8a6828; background: rgba(212,168,67,.05); }
+.login-demo-link {
+  margin-top: 18px; text-align: center;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: 'Space Mono', monospace; font-size: 8px;
+  color: #706858; letter-spacing: 1px;
+}
+.login-demo-link button {
+  background: none; border: none; color: #8a6828;
+  font-family: 'Space Mono', monospace; font-size: 8px;
+  letter-spacing: 1px; cursor: pointer; text-decoration: underline;
+}
+
+/* Mobile nav auth button */
+@media(max-width:760px){
+  .auth-login-btn {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    padding: 5px 10px;
+    border-radius: 4px;
+  }
+  /* Hide "Connexion" text on very small screens, show only icon */
+  @media(max-width:400px){
+    .auth-login-btn .auth-btn-text { display: none; }
+  }
+}
